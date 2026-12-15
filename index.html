@@ -1303,8 +1303,14 @@ async function enterMember() {
     window.__PM_BACKEND = { live: async url => { const j = await call('live', { token: a.token, url }); if (j && j.auth === false) { logout(); throw new Error('로그인 만료'); } return j; } };
     document.body.innerHTML = $('#memberTpl') ? $('#memberTpl').innerHTML : window.__MEMBER_HTML__;
     const top = document.querySelector('.top-in');
-    top.insertAdjacentHTML('beforeend', `<span class="bdg" title="${esc(a.email)}">👤 ${esc(a.name || a.email)}</span>${a.admin ? '<button class="tbtn pri" data-admin id="bAdmin">👥 회원 관리</button>' : ''}<button class="tbtn" data-chpw id="bChpw">비밀번호 변경</button><button class="tbtn" id="bLogout">로그아웃</button>`);
+    top.insertAdjacentHTML('beforeend', `<span class="bdg" title="${esc(a.email)}">👤 ${esc(a.name || a.email)}</span>${a.admin ? '<button class="tbtn pri" data-admin id="bAdmin">👥 회원 관리</button>' : ''}<button class="tbtn" data-chpw id="bChpw" title="비밀번호 변경">🔑 비밀번호</button><button class="tbtn" id="bLogout">로그아웃</button>`);
     ensureShell();
+    call('me', { token: a.token }).then(me => { // 권한은 매번 서버 기준으로 확인 (저장된 표시값을 믿지 않음)
+      if (!me || !me.ok) return; const cur = getAuth() || a; setAuth(Object.assign({}, cur, { admin: !!me.admin, name: me.name || cur.name }));
+      const b = document.getElementById('bAdmin');
+      if (me.admin && !b) document.getElementById('bChpw').insertAdjacentHTML('beforebegin', '<button class="tbtn pri" data-admin id="bAdmin">👥 회원 관리</button>');
+      if (!me.admin && b) b.remove();
+    }).catch(() => {});
     document.getElementById('bLogout').addEventListener('click', logout);
     window.__startApp(); return true;
   } catch (err) { $('#pboot').classList.remove('on'); toast('회원 데이터를 불러오지 못했습니다'); return false; }
