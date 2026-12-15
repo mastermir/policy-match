@@ -153,6 +153,20 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 .pager button:disabled{opacity:.4;cursor:default}
 .pager .gap{color:var(--muted);padding:0 2px}
 .pager-info{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+/* 사업 조회 */
+.catbar{padding:14px 16px;margin-bottom:12px}
+.cat-top{display:flex;gap:8px;margin-bottom:10px}.cat-search{flex:1}.cat-top select{width:auto}
+.catbar .chips{margin-bottom:10px}
+.cat-sel{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+.cat-sel label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink2);min-width:150px}
+.cat-sel label select{max-width:280px}
+.cat-count{margin:4px 2px 10px;font-size:13.5px;color:var(--ink2)}
+.cat-card .cdesc{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.5}
+.cat-card .side .note{font-size:12px}
+.cat-card .why .pill.n{max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev li:not([class])::before{content:'• ';color:var(--brand)}
+@media(max-width:700px){.cat-top{flex-direction:column}.cat-sel label{min-width:0;flex:1 1 45%}}
+@media(max-width:1700px){.top .badges{display:none}}
 
 .phero{background:#0f1b2d;color:#fff;padding:40px 20px 34px}
 .phero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
@@ -200,7 +214,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 @media(max-width:900px){.pa-row{grid-template-columns:1fr 1fr}.pa-who,.pa-memo,.pa-act{grid-column:1/-1}.pa-act{justify-content:flex-start}.pa-tools input{max-width:none;margin-left:0}}
 </style></head>
 <body>
-<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.2-web</small></div><div class="sp"></div>
+<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.3-web</small></div><div class="sp"></div>
  <button class="tbtn" data-signup>가입 신청</button><button class="tbtn pri" data-login>회원 로그인</button></div></header>
 <section class="phero"><div class="phero-in"><div>
  <h1>정부지원사업 570개 중<br>우리 기업이 신청할 수 있는 사업만</h1>
@@ -216,7 +230,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 <div class="pdim" id="pdim"></div><div class="pmodal" id="pmodal" role="dialog" aria-modal="true"></div><div class="pboot" id="pboot">회원 데이터를 불러오는 중…</div><div class="ptoast" id="ptoast"></div>
 <template id="memberTpl">
 <header class="top"><div class="top-in">
- <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.2-web</small></div>
+ <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.3-web</small></div>
  <div class="badges"><span class="bdg">전국 사업 152 + 지역 창업 419</span><span class="bdg">기업마당 실시간 연동</span><span class="bdg">K-Startup API v02</span></div>
  <div class="sp"></div>
  <select id="profSel" class="tbtn" style="width:auto"></select>
@@ -583,7 +597,7 @@ const FLAGS = [
  ['경영 상황', [['closure','과거 폐업 이력 있음 (재창업)'],['crisis','경영위기 (매출 급감 등)'],['disaster','재해 피해'],['market','전통시장·상점가 점포'],['youthHire','청년 근로자 고용']]],
  ['대표자 특성', [['disabled','장애인기업 (확인서)'],['nk','북한이탈주민'],['foreign','외국 국적']]]
 ];
-const CAT_TABS = [['all','전체'],['정책자금','💰 정책자금'],['창업지원','🚀 창업지원'],['수출지원','🌏 수출지원'],['경영지원','🛠 경영지원'],['region','📍 내 지역 사업'],['strategy','🧠 전략 분석'],['live','🔴 실시간 공고'],['fav','★ 관심·로드맵'],['batch','👥 일괄 매칭']];
+const CAT_TABS = [['catalog','📚 사업 조회'],['all','전체'],['정책자금','💰 정책자금'],['창업지원','🚀 창업지원'],['수출지원','🌏 수출지원'],['경영지원','🛠 경영지원'],['region','📍 내 지역 사업'],['strategy','🧠 전략 분석'],['live','🔴 실시간 공고'],['fav','★ 관심·로드맵'],['batch','👥 일괄 매칭']];
 const GUIDE_MAP = p => { const n = p.name, c = p.category, sc = p.subcategory || '';
   if (c === '정책자금') return '정책자금/융자'; if (c === '수출지원') return '수출'; if (/스마트공장/.test(n)) return '스마트공장';
   if (/자동화|DX|스마트제조|클린제조/.test(n)) return '제조DX/자동화'; if (/R&D|기술개발|연구/.test(n)) return 'R&D';
@@ -659,7 +673,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k && e.target.tagName === 'SELECT' && !['industry','region'].includes(k)) { form[k] = e.target.value; changed(k === 'detailedIndustry'); } });
 document.addEventListener('click', e => {
   const pgb = e.target.closest('[data-pg]');
-  if (pgb && !pgb.disabled && /^(res|live):/.test(pgb.dataset.pg)) { const [k, n] = pgb.dataset.pg.split(':'); (state.pages || (state.pages = {}))[k] = +n; renderResults(); const o = $('#tabs') || $('#out'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (pgb && !pgb.disabled && /^(res|live|cat):/.test(pgb.dataset.pg)) { const [k, n] = pgb.dataset.pg.split(':'); (state.pages || (state.pages = {}))[k] = +n; renderResults(); const o = $('#tabs') || $('#out'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const st = e.target.closest('[data-st]'); if (st) { form.status = st.dataset.st; changed(true); return; }
   const fl = e.target.closest('[data-flag]'); if (fl) { form[fl.dataset.flag] = !form[fl.dataset.flag]; changed(true); return; }
   const dm = e.target.closest('[data-dom]'); if (dm) { if (dm.classList.contains('auto')) { toast('업종에서 자동 인식된 분야입니다'); return; } const d = new Set(form.domains || []); d.has(dm.dataset.dom) ? d.delete(dm.dataset.dom) : d.add(dm.dataset.dom); form.domains = [...d]; changed(true); return; }
@@ -711,11 +725,12 @@ function renderResults() {
   const nL = (state.liveRes || []).filter(x => x.e.status !== 'ineligible').length;
   $('#stats').innerHTML = [['ok', nE, '신청 가능', 'eligible'], ['ck', nC, '조건 확인 필요', 'check'], ['no', nX, '제외 (사유 표시)', 'excl'], ['lv', nL, '실시간 공고 (적합)', 'live']]
     .map(([c, v, l, k]) => `<button class="stat ${c}" data-stat="${k}"><div class="v">${v}</div><div class="l">${l}</div></button>`).join('');
-  const cnt = t => (t === 'strategy' || t === 'batch') ? '' : t === 'live' ? nL : t === 'fav' ? Object.keys(favs).length : R.filter(x => x.e.status !== 'ineligible' && (t === 'all' ? (!x.g.regional || isMyRegion(x.g)) : t === 'region' ? (x.g.regional && isMyRegion(x.g)) : (x.g.category === t && (!x.g.regional || isMyRegion(x.g))))).length;
+  const cnt = t => t === 'catalog' ? ALL.length : (t === 'strategy' || t === 'batch') ? '' : t === 'live' ? nL : t === 'fav' ? Object.keys(favs).length : R.filter(x => x.e.status !== 'ineligible' && (t === 'all' ? (!x.g.regional || isMyRegion(x.g)) : t === 'region' ? (x.g.regional && isMyRegion(x.g)) : (x.g.category === t && (!x.g.regional || isMyRegion(x.g))))).length;
   $('#tabs').innerHTML = CAT_TABS.map(([k, l]) => `<button class="tab ${state.tab===k?'on':''}" data-tab="${k}">${l}<span class="c">${cnt(k)}</span></button>`).join('');
-  const tl = $('.tools'); if (tl) tl.style.display = ['strategy', 'batch'].includes(state.tab) ? 'none' : '';
+  const tl = $('.tools'); if (tl) tl.style.display = ['strategy', 'batch', 'catalog'].includes(state.tab) ? 'none' : '';
+  if (state.tab === 'catalog') return renderCatalog();
   if (state.tab === 'batch') return renderBatch();
-  if (!ready()) { $('#out').innerHTML = `<div class="panel empty">👈 업종과 ${form.status==='pre'?'':'설립일을 '}입력하면 결과가 바로 나타납니다.<br><br><button class="btn pri" id="loadEx">예시 기업 ((주)더젠)으로 체험</button></div>`; return; }
+  if (!ready()) { $('#out').innerHTML = `<div class="panel empty">👈 업종과 ${form.status==='pre'?'':'설립일을 '}입력하면 결과가 바로 나타납니다.<br><br><button class="btn pri" id="loadEx">예시 기업 ((주)더젠)으로 체험</button><br><br><button class="btn" data-tab="catalog">📚 기업 정보 없이 전체 사업 조회하기 (${ALL.length}개)</button></div>`; return; }
   if (state.tab === 'live') return renderLive();
   if (state.tab === 'strategy') return renderStrategy();
   if (state.tab === 'fav') return renderFav();
@@ -740,17 +755,98 @@ function card(x) {
    <div class="why">${pills}<span style="margin-left:auto;display:flex;gap:10px;align-items:center"><label class="cmp"><input type="checkbox" data-cmp="${g.id}" ${cmp.includes(g.id)?'checked':''}> 비교</label><button class="star ${favs[g.id]?'on':''}" data-fav="${g.id}" title="관심 사업">★</button></span></div></div>`;
 }
 
+
+// ---------------- 사업 조회 (개별 조회·검색) ----------------
+const REGIONS17 = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+const CATF = Object.assign({ q: '', cat: '전체', region: '', org: '', stage: '', judge: '', sort: 'name' }, LS.get('catFilter', {}), { q: '' });
+const SIZE_TXT = { soho: '소상공인', sogong: '소공인(제조 소상공인)', sme: '중소기업' };
+const CUSTOM_TXT = { centennial: '백년가게(업력 30년)·백년소공인(제조 15년) 이상', voucher: '연매출 1억 400만원 미만 소상공인', youthHire: '청년 대표(만 39세 이하) 또는 청년 근로자 고용', soloOrMiddle: '1인 창조기업 또는 중장년(만 40세 이상) 기술창업',
+  nonCapital: '비수도권 소재 기업', youthMiddleGuarantee: '대표자 만 64세 이하', domesticToExport: '수출실적 10만불 미만(내수기업)', sohoInnovation: '혁신형: 수출 실적·스마트공장 등 / 일반형', youthOrFemale: '청년(만 39세 이하) 또는 여성 대표', investOrExport: '투자유치 또는 수출(현지매출) 실적 보유' };
+function ruleText(g) { // 판정 규칙 → 사람이 읽는 자격 요건
+  const r = g.rule || {}, out = [], why = r.why || {};
+  if (r.stage === 'pre') out.push('예비창업자(사업자등록 전) 대상'); else if (r.stage === 'op') out.push('사업 운영 중인 기업 대상'); else if (r.stage === 'both') out.push('예비창업자·기업 모두 가능');
+  if (r.ageMax != null) out.push(`업력 ${r.ageMax}년 이내${r.ageMaxNew ? ` (신산업 ${r.ageMaxNew}년 이내)` : ''}`);
+  if (r.ageMin != null) out.push(`업력 ${r.ageMin}년 이상${r.ageMinEx ? ` (예외 ${r.ageMinEx}년)` : ''}`);
+  if (r.size) out.push(SIZE_TXT[r.size] + ' 대상'); if (r.mfg) out.push('제조업 대상'); if (r.corp) out.push('법인 대상');
+  if (r.industry) out.push(why.industry || r.industry.join('·') + ' 대상');
+  if (r.region) out.push(r.region.join('·') + ' 소재 기업' + (r.sigungu ? ` (${r.sigungu})` : ''));
+  if (r.ceoAgeMin != null || r.ceoAgeMax != null) out.push(`대표자 ${r.ceoAgeMin != null ? '만 ' + r.ceoAgeMin + '세 이상' : ''}${r.ceoAgeMin != null && r.ceoAgeMax != null ? ' ~ ' : ''}${r.ceoAgeMax != null ? '만 ' + r.ceoAgeMax + '세 이하' : ''}`);
+  if (r.domain) out.push((why.domain || r.domain.map(d => E.DOMAIN_LABEL[d]).join('/') + ' 분야 전용'));
+  if (r.domainSoft) out.push(why.domain || r.domainSoft.map(d => E.DOMAIN_LABEL[d]).join('/') + ' 분야 우대·확인');
+  (r.need || []).forEach(k => out.push(why[k] || (E.FLAG_LABEL[k] || k) + ' 필요'));
+  (r.soft || []).forEach(k => out.push(why[k] || (E.FLAG_LABEL[k] || k) + ' 확인'));
+  if (r.custom) out.push(CUSTOM_TXT[r.custom] || r.custom);
+  if (r.techSoft) out.push(r.techSoft); if (r.productSoft) out.push(r.productSoft);
+  if (r.exportMin) out.push(r.exportMin >= 1e8 ? '수출실적 10만불 이상' : '수출 실적 보유'); if (r.exportSoft) out.push('수출(예정) 기업');
+  if (r.creditMax) out.push(`신용점수 ${r.creditMax}점 이하`); if (r.org) out.push(r.org);
+  if (r.check) out.push(r.check); (r.checks || []).forEach(c => out.push(c)); if (r.note) out.push(r.note);
+  return [...new Set(out.filter(Boolean))];
+}
+const regionOf = g => g.regional ? (g.region || '') : '전국';
+function catBase(skip) { // skip: 선택지 계산 시 제외할 필터
+  const q = CATF.q.trim().toLowerCase(); const J = ready() ? new Map(state.results.map(x => [x.g.id, x.e.status])) : null;
+  return ALL.filter(g => (skip === 'cat' || CATF.cat === '전체' || (CATF.cat === '지역창업' ? g.regional : (!g.regional && g.category === CATF.cat)))
+    && (skip === 'region' || !CATF.region || regionOf(g) === CATF.region)
+    && (skip === 'org' || !CATF.org || (g.organization || '') === CATF.org)
+    && (!CATF.stage || !g.rule || !g.rule.stage || g.rule.stage === 'both' || g.rule.stage === CATF.stage)
+    && (!CATF.judge || !J || J.get(g.id) === CATF.judge)
+    && (!q || [g.name, g.organization, g.ministry, g.description, g.support, g.target, g.subcategory, g.region, g.sigungu, g.tips].join(' ').toLowerCase().includes(q)));
+}
+function renderCatalog() {
+  const nk = g => String(g.name).replace(/^\s*[\[(（【][^\])）】]*[\])）】]\s*/, ''); const byName = (a, b) => nk(a).localeCompare(nk(b), 'ko');
+  const L = catBase().sort((a, b) => CATF.sort === 'month' ? (firstMonth(a) - firstMonth(b)) || byName(a, b) : CATF.sort === 'cat' ? (a.regional - b.regional) || a.category.localeCompare(b.category, 'ko') || byName(a, b) : byName(a, b));
+  const J = ready() ? new Map(state.results.map(x => [x.g.id, x.e])) : null;
+  const cats = ['전체', '정책자금', '창업지원', '수출지원', '경영지원', '지역창업'];
+  const cc = catBase('cat'); const ccount = c => c === '전체' ? cc.length : cc.filter(g => c === '지역창업' ? g.regional : (!g.regional && g.category === c)).length;
+  const orgs = Object.entries(catBase('org').reduce((m, g) => { const o = g.organization || ''; if (o) m[o] = (m[o] || 0) + 1; return m; }, {})).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'ko'));
+  if (CATF.org && !orgs.some(([o]) => o === CATF.org)) orgs.unshift([CATF.org, 0]);
+  const rc = catBase('region').reduce((m, g) => { const r = regionOf(g); m[r] = (m[r] || 0) + 1; return m; }, {});
+  const sig = ['cat', CATF.q, CATF.cat, CATF.region, CATF.org, CATF.stage, CATF.judge, CATF.sort, L.length].join('|');
+  const pg = paged(L, 'cat', sig);
+  const row = g => { const e = J && J.get(g.id); const t = e ? (e.status === 'ineligible' ? { label: '제외', cls: 'tier-no' } : E.tierOf(e)) : null;
+    const amt = g.loanLimit && !/^-$|상이/.test(g.loanLimit) ? g.loanLimit : (g.budget && g.budget !== '-' ? '예산 ' + g.budget : '');
+    const conds = ruleText(g).slice(0, 4).map(c => `<span class="pill n">${esc(c)}</span>`).join('');
+    return `<div class="card cat-card" data-id="${g.id}"><div><h3>${esc(g.name)}</h3><div class="meta"><span>${esc(g.regional ? '지역창업 · ' + (g.region || '') + (g.sigungu ? ' ' + g.sigungu : '') : g.category + (g.subcategory && g.subcategory !== g.category ? ' · ' + g.subcategory : ''))}</span><span>${esc(g.organization || '')}</span>${amt ? `<span>💵 ${esc(amt)}</span>` : ''}${g.applicationPeriod ? `<span>🗓 ${esc(g.applicationPeriod)}</span>` : ''}</div>${g.description ? `<p class="cdesc">${esc(String(g.description).slice(0, 150))}${String(g.description).length > 150 ? '…' : ''}</p>` : ''}</div>
+     <div class="side">${t ? `<span class="tier ${t.cls}">${t.label}</span>` : '<span class="tier tier-c" title="기업 정보를 입력하면 자동 판정">판정 전</span>'}<span class="note">상세 보기 →</span></div>
+     <div class="why">${conds}<span style="margin-left:auto"><button class="star ${favs[g.id] ? 'on' : ''}" data-fav="${g.id}" title="관심 사업">★</button></span></div></div>`; };
+  $('#out').innerHTML = `<div class="panel catbar">
+    <div class="cat-top"><div class="cat-search"><input type="text" id="catQ" placeholder="사업명·기관·지원내용·대상 검색 (예: 청년, 수출바우처, 스마트공장)" value="${esc(CATF.q)}" autocomplete="off"></div>
+      <select id="catSort" aria-label="정렬"><option value="name" ${CATF.sort === 'name' ? 'selected' : ''}>가나다순</option><option value="month" ${CATF.sort === 'month' ? 'selected' : ''}>신청 시기순</option><option value="cat" ${CATF.sort === 'cat' ? 'selected' : ''}>분야순</option></select></div>
+    <div class="chips">${cats.map(c => `<span class="chip ${CATF.cat === c ? 'on' : ''}" data-ccat="${c}">${c} ${ccount(c)}</span>`).join('')}</div>
+    <div class="cat-sel">
+      <label>지역<select id="catReg"><option value="">전체</option><option value="전국" ${CATF.region === '전국' ? 'selected' : ''}>전국(중앙부처) ${rc['전국'] || 0}</option>${REGIONS17.map(r => `<option value="${r}" ${CATF.region === r ? 'selected' : ''} ${rc[r] ? '' : 'disabled'}>${r} ${rc[r] || 0}</option>`).join('')}</select></label>
+      <label>기관<select id="catOrg"><option value="">전체 (${orgs.length}곳)</option>${orgs.map(([o, n]) => `<option value="${esc(o)}" ${CATF.org === o ? 'selected' : ''}>${esc(o)} (${n})</option>`).join('')}</select></label>
+      <label>사업 단계<select id="catStage"><option value="">전체</option><option value="pre" ${CATF.stage === 'pre' ? 'selected' : ''}>예비창업자 신청 가능</option><option value="op" ${CATF.stage === 'op' ? 'selected' : ''}>운영 중 기업 신청 가능</option></select></label>
+      ${ready() ? `<label>우리 기업 판정<select id="catJudge"><option value="">전체</option><option value="eligible" ${CATF.judge === 'eligible' ? 'selected' : ''}>신청 가능</option><option value="check" ${CATF.judge === 'check' ? 'selected' : ''}>조건 확인</option><option value="ineligible" ${CATF.judge === 'ineligible' ? 'selected' : ''}>제외</option></select></label>` : ''}
+      <button class="btn sm" id="catReset">필터 초기화</button></div>
+    <div class="note">${ready() ? '입력한 기업 정보 기준 판정이 함께 표시됩니다.' : '기업 정보를 입력하지 않아도 모든 사업을 조회할 수 있습니다. 왼쪽에 기업 정보를 넣으면 사업마다 자격 판정이 함께 표시됩니다.'}</div></div>
+    <div class="cat-count"><b>${L.length}</b>개 사업${CATF.q ? ` · “${esc(CATF.q)}” 검색` : ''}</div>
+    ${L.length ? `<div class="list">${pg.items.map(row).join('')}</div>${pg.pager}` : '<div class="panel empty">조건에 맞는 사업이 없습니다. 필터를 줄이거나 검색어를 바꿔 보세요.</div>'}`;
+}
+const saveCatF = () => LS.set('catFilter', { cat: CATF.cat, region: CATF.region, org: CATF.org, stage: CATF.stage, judge: CATF.judge, sort: CATF.sort });
+let catT;
+document.addEventListener('input', e => { if (e.target.id !== 'catQ') return; CATF.q = e.target.value; clearTimeout(catT); catT = setTimeout(() => { const pos = e.target.selectionStart; renderCatalog(); const i = $('#catQ'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }, 180); });
+document.addEventListener('change', e => { const m = { catSort: 'sort', catReg: 'region', catOrg: 'org', catStage: 'stage', catJudge: 'judge' }[e.target.id]; if (!m) return; CATF[m] = e.target.value; if (m === 'region') CATF.org = ''; saveCatF(); renderCatalog(); });
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-ccat]'); if (c) { CATF.cat = c.dataset.ccat; CATF.org = ''; saveCatF(); return renderCatalog(); }
+  if (e.target.id === 'catReset') { Object.assign(CATF, { q: '', cat: '전체', region: '', org: '', stage: '', judge: '', sort: 'name' }); saveCatF(); return renderCatalog(); }
+});
 // ---------------- 상세 드로어 ----------------
 function openDetail(id) {
-  const x = state.results.find(r => r.g.id === id); if (!x) return; const g = x.g, e = x.e, t = e.status === 'ineligible' ? { label: '제외', cls: 'tier-no' } : E.tierOf(e);
+  const judged = ready(); const x = (judged && state.results.find(r => r.g.id === id)) || { g: ALL.find(g => g.id === id), e: null }; if (!x.g) return;
+  const g = x.g, e = x.e || { status: 'none', score: 0, ok: [], check: [], fail: [] };
+  const t = !x.e ? { label: '판정 전', cls: 'tier-c' } : e.status === 'ineligible' ? { label: '제외', cls: 'tier-no' } : E.tierOf(e);
+  const reqs = ruleText(g);
   const gk = GUIDE_MAP(g), gd = D.guides[gk];
   const rows = [['지원내용', g.support], ['지원대상', g.target], ['사업개요', g.description], ['지원한도', g.loanLimit], ['금리', g.interestRate], ['대출기간', g.loanPeriod], ['예산', g.budget], ['지원규모', g.targetCount], ['공고·신청', g.applicationPeriod], ['소관/주관', [g.ministry, g.organization].filter(Boolean).join(' / ')], ['문의', g.contact], ['제출서류', (g.requiredDocs || []).join(', ')]]
     .filter(r => r[1] && !/^-$/.test(String(r[1])));
   const qn = encodeURIComponent(g.name.replace(/\(.*?\)/g, '').trim());
-  $('#drawer').innerHTML = `<button class="x" data-close>✕</button><div class="dh"><span class="tier ${t.cls}">${t.label}${e.status !== 'ineligible' ? ' · 적합도 ' + e.score : ''}</span><h2>${esc(g.name)}</h2><div class="meta note">${esc(g.category)} · ${esc(g.subcategory || '')} ${g.source ? '· 출처: ' + esc(g.source) : ''}</div></div>
+  $('#drawer').innerHTML = `<button class="x" data-close>✕</button><div class="dh"><span class="tier ${t.cls}">${t.label}${x.e && e.status !== 'ineligible' ? ' · 적합도 ' + e.score : ''}</span><h2>${esc(g.name)}</h2><div class="meta note">${esc(g.category)} · ${esc(g.subcategory || '')} ${g.source ? '· 출처: ' + esc(g.source) : ''}</div></div>
    <div class="db">
-    <div class="blk"><h4>판정 근거</h4><ul class="ev">${e.fail.map(s => `<li class="f">${esc(s)}</li>`).join('')}${e.check.map(s => `<li class="c">${esc(s)}</li>`).join('')}${e.ok.map(s => `<li class="o">${esc(String(s).replace(/ ✓/, ''))}</li>`).join('') || ''}</ul>
-     ${e.check.length ? '<div class="note" style="margin-top:6px">⚠ 항목은 입력 정보로 확정할 수 없어 공고문 확인이 필요합니다.</div>' : ''}</div>
+    ${x.e ? '' : `<div class="blk"><div class="guide">ℹ️ 기업 정보를 입력하면 이 사업의 자격 판정(신청 가능·조건 확인·제외)과 적합도가 표시됩니다.</div></div>`}
+    ${reqs.length ? `<div class="blk"><h4>📌 자격 요건 (공고 기준 요약)</h4><ul class="ev">${reqs.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="note" style="margin-top:6px">요약 정보입니다. 세부 요건은 해당 연도 공고문으로 확인하세요.</div></div>` : ''}
+    ${!x.e ? '' : `<div class="blk"><h4>판정 근거</h4><ul class="ev">${e.fail.map(s => `<li class="f">${esc(s)}</li>`).join('')}${e.check.map(s => `<li class="c">${esc(s)}</li>`).join('')}${e.ok.map(s => `<li class="o">${esc(String(s).replace(/ ✓/, ''))}</li>`).join('') || ''}</ul>
+     ${e.check.length ? '<div class="note" style="margin-top:6px">⚠ 항목은 입력 정보로 확정할 수 없어 공고문 확인이 필요합니다.</div>' : ''}</div>`}
     <div class="blk"><h4>사업 정보</h4><table class="tbl">${rows.map(r => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></div>
     ${g.tips ? `<div class="blk"><h4>💡 핵심 팁</h4><div class="guide">${esc(g.tips)}</div></div>` : ''}
     ${g.consultantAdvice ? `<div class="blk"><h4>🧑‍💼 컨설턴트 조언</h4><div class="guide">${esc(g.consultantAdvice)}</div></div>` : ''}
