@@ -33,7 +33,7 @@ a{color:var(--brand)}
 .fld{margin-bottom:13px}.fld>label{display:block;font-weight:700;font-size:13px;margin-bottom:5px;color:var(--ink2)}
 .fld .hint{font-size:12px;color:var(--muted);margin-top:4px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input[type=text],input[type=date],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;transition:border .15s}
+input[type=text],input[type=email],input[type=date],input[type=number],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;transition:border .15s}
 input:focus,select:focus,textarea:focus{border-color:var(--brand)}
 .won{position:relative}.won input{padding-right:34px;text-align:right}.won span{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#eef2f7;border-radius:11px;padding:3px}
@@ -145,6 +145,15 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
  #report th{background:#eef3f9}#report td:nth-child(1){width:6mm}#report td:nth-child(3),#report td:nth-child(4){white-space:nowrap}#report tr{page-break-inside:avoid}
 }
 
+/* 페이지 나누기 (10개씩) */
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:16px 0 6px}
+.pager button{min-width:38px;height:38px;padding:0 10px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink2);cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.pager button.on{background:var(--brand);border-color:var(--brand);color:#fff;cursor:default}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .gap{color:var(--muted);padding:0 2px}
+.pager-info{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+
 .phero{background:#0f1b2d;color:#fff;padding:40px 20px 34px}
 .phero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 @media(max-width:900px){.phero-in{grid-template-columns:1fr}}
@@ -165,7 +174,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 .ptoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}.ptoast.on{opacity:1}
 </style></head>
 <body>
-<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18-web</small></div><div class="sp"></div>
+<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.1-web</small></div><div class="sp"></div>
  <button class="tbtn" data-signup>가입 신청</button><button class="tbtn pri" data-login>회원 로그인</button></div></header>
 <section class="phero"><div class="phero-in"><div>
  <h1>정부지원사업 570개 중<br>우리 기업이 신청할 수 있는 사업만</h1>
@@ -181,7 +190,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 <div class="pdim" id="pdim"></div><div class="pmodal" id="pmodal" role="dialog" aria-modal="true"></div><div class="pboot" id="pboot">회원 데이터를 불러오는 중…</div><div class="ptoast" id="ptoast"></div>
 <template id="memberTpl">
 <header class="top"><div class="top-in">
- <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18-web</small></div>
+ <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.1-web</small></div>
  <div class="badges"><span class="bdg">전국 사업 152 + 지역 창업 419</span><span class="bdg">기업마당 실시간 연동</span><span class="bdg">K-Startup API v02</span></div>
  <div class="sp"></div>
  <select id="profSel" class="tbtn" style="width:auto"></select>
@@ -623,6 +632,8 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k && e.target.tagName === 'SELECT' && !['industry','region'].includes(k)) { form[k] = e.target.value; changed(k === 'detailedIndustry'); } });
 document.addEventListener('click', e => {
+  const pgb = e.target.closest('[data-pg]');
+  if (pgb && !pgb.disabled && /^(res|live):/.test(pgb.dataset.pg)) { const [k, n] = pgb.dataset.pg.split(':'); (state.pages || (state.pages = {}))[k] = +n; renderResults(); const o = $('#tabs') || $('#out'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const st = e.target.closest('[data-st]'); if (st) { form.status = st.dataset.st; changed(true); return; }
   const fl = e.target.closest('[data-flag]'); if (fl) { form[fl.dataset.flag] = !form[fl.dataset.flag]; changed(true); return; }
   const dm = e.target.closest('[data-dom]'); if (dm) { if (dm.classList.contains('auto')) { toast('업종에서 자동 인식된 분야입니다'); return; } const d = new Set(form.domains || []); d.has(dm.dataset.dom) ? d.delete(dm.dataset.dom) : d.add(dm.dataset.dom); form.domains = [...d]; changed(true); return; }
@@ -651,6 +662,23 @@ function sorted(arr) {
   return arr.sort((a, b) => s === 'name' ? a.g.name.localeCompare(b.g.name, 'ko') : s === 'month' ? (firstMonth(a.g) - firstMonth(b.g)) || (b.e.score - a.e.score) :
     ((b.e.status === 'eligible') - (a.e.status === 'eligible')) || (b.e.score - a.e.score) || a.g.name.localeCompare(b.g.name, 'ko'));
 }
+
+const PAGE_SIZE = 10;
+function pagerHTML(key, p, total, n) {
+  if (total <= 1) return '';
+  const nums = []; const add = i => { if (i >= 1 && i <= total && !nums.includes(i)) nums.push(i); };
+  add(1); for (let i = p - 2; i <= p + 2; i++) add(i); add(total); nums.sort((a, b) => a - b);
+  let h = '', prev = 0;
+  for (const i of nums) { if (i - prev > 1) h += '<span class="gap">…</span>'; h += `<button type="button" data-pg="${key}:${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`; prev = i; }
+  const a = (p - 1) * PAGE_SIZE + 1, b = Math.min(p * PAGE_SIZE, n);
+  return `<nav class="pager" aria-label="페이지"><button type="button" data-pg="${key}:${p - 1}" ${p <= 1 ? 'disabled' : ''} aria-label="이전 페이지">‹</button>${h}<button type="button" data-pg="${key}:${p + 1}" ${p >= total ? 'disabled' : ''} aria-label="다음 페이지">›</button></nav><div class="pager-info">${n}개 중 ${a}–${b}</div>`;
+}
+function paged(arr, key, sig) {
+  const pg = state.pages || (state.pages = {});
+  if (pg[key + '#'] !== sig) { pg[key] = 1; pg[key + '#'] = sig; }
+  const total = Math.max(1, Math.ceil(arr.length / PAGE_SIZE)); const p = Math.min(Math.max(1, pg[key] || 1), total); pg[key] = p;
+  return { items: arr.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE), pager: pagerHTML(key, p, total, arr.length) };
+}
 function renderResults() {
   const R = state.results; const mine = R.filter(x => !x.g.regional || isMyRegion(x.g));
   const nE = mine.filter(x => x.e.status === 'eligible').length, nC = mine.filter(x => x.e.status === 'check').length, nX = mine.filter(x => x.e.status === 'ineligible').length;
@@ -670,7 +698,8 @@ function renderResults() {
   let list = R.filter(x => inTab(x) && match(x));
   const shown = sorted(list.filter(x => (x.e.status === 'eligible' && state.show.eligible) || (x.e.status === 'check' && state.show.check)));
   const excl = list.filter(x => x.e.status === 'ineligible');
-  let html = shown.length ? `<div class="list">${shown.map(card).join('')}</div>` : `<div class="panel empty">조건에 맞는 사업이 없습니다.</div>`;
+  const pgR = paged(shown, 'res', [state.tab, q, state.sort, state.show.eligible, state.show.check, shown.length, shown[0] && shown[0].g.id].join('|'));
+  let html = shown.length ? `<div class="list">${pgR.items.map(card).join('')}</div>${pgR.pager}` : `<div class="panel empty">조건에 맞는 사업이 없습니다.</div>`;
   if (excl.length) {
     html += `<details class="excl" ${state.openExcl ? 'open' : ''}><summary>🚫 제외된 사업 ${excl.length}개 — 제외 사유 보기 (판정 검증용)</summary>${excl.sort((a, b) => a.g.name.localeCompare(b.g.name, 'ko')).map(x => `<div class="exrow" data-id="${x.g.id}"><b>${esc(x.g.name)}${x.g.regional ? ` <span class="pill n">${esc(x.g.region||'')}</span>` : ''}</b><span class="rs">${esc(x.e.fail.join(' · '))}</span></div>`).join('')}</details>`;
   }
@@ -716,6 +745,7 @@ function renderLive() {
   const items = (state.liveRes || []).filter(x => !x.it.end || x.it.end >= tdy).filter(x => (x.e.status === 'eligible' && state.show.eligible) || (x.e.status === 'check' && state.show.check))
     .filter(x => !state.q || (x.it.title + x.it.org + x.it.ministry).includes(state.q))
     .sort((a, b) => (a.it.end || '9999').localeCompare(b.it.end || '9999'));
+  const pgL = paged(items, 'live', [state.q, state.show.eligible, state.show.check, items.length, (state.live || {}).at].join('|'));
   const dd = end => { if (!end) return ''; const d = Math.ceil((new Date(end) - today) / 864e5); return d < 0 ? '' : `<span class="dday ${d <= 7 ? 'hot' : ''}">D-${d}</span>`; };
   $('#out').innerHTML = `<div class="panel live-set">${window.__PM_WEB ? `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn pri" id="fetchLive">실시간 불러오기</button><button class="btn sm" id="icsLive">📅 적합 공고 마감일 캘린더(.ics)</button><span class="note">관리자 계정의 인증키로 K-Startup 공고를 자동 연동합니다.</span></div><div class="note" style="margin-top:8px">현재 데이터: <b>${esc(src)}</b></div>` : `<div class="g">
     <div><label>공공데이터포털 인증키 (K-Startup)</label><input type="text" id="ksKey" value="${cfg.ks === BUILTIN_CFG.ks ? '' : esc(cfg.ks)}" placeholder="내장 키 사용 중 (교체 시 입력)"></div>
@@ -723,10 +753,10 @@ function renderLive() {
     <div><label>프록시 URL (선택 · CORS 차단 시)</label><input type="text" id="pxUrl" value="${esc(cfg.proxy)}" placeholder="https://script.google.com/macros/s/…/exec"></div>
     <button class="btn pri" id="fetchLive">실시간 불러오기</button></div><div style="margin-top:8px"><button class="btn sm" id="icsLive">📅 적합 공고 마감일 캘린더(.ics)</button></div>
     <div class="note" style="margin-top:8px">현재 데이터: <b>${esc(src)}</b> · 키는 이 브라우저에만 저장됩니다. 키 발급: <a href="https://www.data.go.kr/data/15125364/openapi.do" target="_blank" rel="noopener">K-Startup 조회서비스(공공데이터포털)</a> · <a href="https://www.bizinfo.go.kr/apiList.do" target="_blank" rel="noopener">기업마당 API</a></div>`}</div>
-   <div class="list">${items.map(x => { const it = x.it, e = x.e; return `<div class="card" style="cursor:default"><div><h3><a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(it.title)}</a></h3>
+   <div class="list">${pgL.items.map(x => { const it = x.it, e = x.e; return `<div class="card" style="cursor:default"><div><h3><a href="${esc(it.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(it.title)}</a></h3>
      <div class="meta"><span>${esc(it.src)}${it.cat ? ' · ' + esc(it.cat) : ''}</span><span>${esc(it.ministry || '')}${it.org ? ' / ' + esc(it.org) : ''}</span><span>🗓 ${esc(it.periodText || it.period || '')}</span></div></div>
      <div class="side"><span class="tier ${e.status === 'check' ? 'tier-check' : 'tier-b'}">${e.status === 'check' ? '조건 확인' : '해당 가능'}</span>${dd(it.end)}</div>
-     <div class="why">${e.ok.map(o => `<span class="pill ok">${esc(o)}</span>`).join('')}${e.check.map(c => `<span class="pill ck">⚠ ${esc(c)}</span>`).join('')}<a class="pill n" href="${esc(it.url)}" target="_blank" rel="noopener" style="margin-left:auto">원문 공고 →</a></div></div>`; }).join('') || '<div class="panel empty">표시할 공고가 없습니다.</div>'}</div>`;
+     <div class="why">${e.ok.map(o => `<span class="pill ok">${esc(o)}</span>`).join('')}${e.check.map(c => `<span class="pill ck">⚠ ${esc(c)}</span>`).join('')}<a class="pill n" href="${esc(it.url)}" target="_blank" rel="noopener" style="margin-left:auto">원문 공고 →</a></div></div>`; }).join('') || '<div class="panel empty">표시할 공고가 없습니다.</div>'}</div>${pgL.pager}`;
 }
 const decode = s => { const d = document.createElement('textarea'); d.innerHTML = String(s || ''); return d.value; };
 const ymd = s => { s = String(s || '').replace(/[^\d]/g, ''); return s.length >= 8 ? `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}` : ''; };
@@ -1064,25 +1094,37 @@ async function call(action, payload) {
 window.__PM_CALL = call;
 
 // ---------------- 공개 목록 ----------------
-const st = { cat: '전체', region: '', q: '', n: 60 };
+const st = { cat: '전체', region: '', q: '', page: 1 };
+const PAGE_SIZE = 10;
+function pagerHTML(key, p, total, n) {
+  if (total <= 1) return '';
+  const nums = []; const add = i => { if (i >= 1 && i <= total && !nums.includes(i)) nums.push(i); };
+  add(1); for (let i = p - 2; i <= p + 2; i++) add(i); add(total); nums.sort((a, b) => a - b);
+  let h = '', prev = 0;
+  for (const i of nums) { if (i - prev > 1) h += '<span class="gap">…</span>'; h += `<button type="button" data-pg="${key}:${i}" class="${i === p ? 'on' : ''}" ${i === p ? 'aria-current="page"' : ''}>${i}</button>`; prev = i; }
+  const a = (p - 1) * PAGE_SIZE + 1, b = Math.min(p * PAGE_SIZE, n);
+  return `<nav class="pager" aria-label="페이지"><button type="button" data-pg="${key}:${p - 1}" ${p <= 1 ? 'disabled' : ''} aria-label="이전 페이지">‹</button>${h}<button type="button" data-pg="${key}:${p + 1}" ${p >= total ? 'disabled' : ''} aria-label="다음 페이지">›</button></nav><div class="pager-info">${n}개 중 ${a}–${b}</div>`;
+}
+
 const CATS = ['전체', '정책자금', '창업지원', '수출지원', '경영지원', '지역창업'];
 function renderList() {
   const q = st.q.trim().toLowerCase();
   const L = PUB.filter(p => (st.cat === '전체' || (st.cat === '지역창업' ? p.rg : (!p.rg && p.c === st.cat))) && (!st.region || !p.rg || p.r === st.region) && (!q || (p.n + ' ' + p.o + ' ' + (p.d || '')).toLowerCase().includes(q)));
   $('#pcats').innerHTML = CATS.map(c => `<button class="tab ${st.cat === c ? 'on' : ''}" data-pcat="${c}">${c}<span class="c">${PUB.filter(p => c === '전체' || (c === '지역창업' ? p.rg : (!p.rg && p.c === c))).length}</span></button>`).join('');
   $('#pcount').textContent = `${L.length}개 사업`;
-  $('#plist').innerHTML = L.slice(0, st.n).map(p => `<div class="card pcard"><div><h3>${esc(p.n)}</h3><div class="meta"><span>${esc(p.rg ? '지역창업 · ' + (p.r || '') : p.c)}</span><span>${esc(p.o || '')}</span>${p.b && p.b !== '-' ? `<span>💵 예산 ${esc(p.b)}</span>` : ''}${p.a ? `<span>🗓 ${esc(p.a)}</span>` : ''}</div>${p.d ? `<p class="pdesc">${esc(p.d)}</p>` : ''}</div>
-    <div class="side"><span class="tier tier-c lockchip" data-login>🔒 자격 판정</span></div></div>`).join('') + (L.length > st.n ? `<button class="btn" id="pmore" style="width:100%;margin-top:6px">더 보기 (${L.length - st.n}개 남음)</button>` : '');
+  const total = Math.max(1, Math.ceil(L.length / PAGE_SIZE)); st.page = Math.min(Math.max(1, st.page), total);
+  $('#plist').innerHTML = L.slice((st.page - 1) * PAGE_SIZE, st.page * PAGE_SIZE).map(p => `<div class="card pcard"><div><h3>${esc(p.n)}</h3><div class="meta"><span>${esc(p.rg ? '지역창업 · ' + (p.r || '') : p.c)}</span><span>${esc(p.o || '')}</span>${p.b && p.b !== '-' ? `<span>💵 예산 ${esc(p.b)}</span>` : ''}${p.a ? `<span>🗓 ${esc(p.a)}</span>` : ''}</div>${p.d ? `<p class="pdesc">${esc(p.d)}</p>` : ''}</div>
+    <div class="side"><span class="tier tier-c lockchip" data-login>🔒 자격 판정</span></div></div>`).join('') + pagerHTML('pub', st.page, total, L.length);
 }
 document.addEventListener('click', e => {
-  const c = e.target.closest('[data-pcat]'); if (c) { st.cat = c.dataset.pcat; st.n = 60; renderList(); return; }
-  if (e.target.id === 'pmore') { st.n += 60; renderList(); return; }
+  const c = e.target.closest('[data-pcat]'); if (c) { st.cat = c.dataset.pcat; st.page = 1; renderList(); return; }
+  const pg = e.target.closest('[data-pg^="pub:"]'); if (pg && !pg.disabled) { st.page = +pg.dataset.pg.split(':')[1]; renderList(); const t = $('#pcount'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (e.target.closest('[data-login]')) return openModal('login');
   if (e.target.closest('[data-signup]')) return openModal('signup');
   if (e.target.closest('[data-pclose]') || e.target.id === 'pdim') return closeModal();
 });
-document.addEventListener('input', e => { if (e.target.id === 'pq') { st.q = e.target.value; st.n = 60; renderList(); } });
-document.addEventListener('change', e => { if (e.target.id === 'preg') { st.region = e.target.value; renderList(); } });
+document.addEventListener('input', e => { if (e.target.id === 'pq') { st.q = e.target.value; st.page = 1; renderList(); } });
+document.addEventListener('change', e => { if (e.target.id === 'preg') { st.region = e.target.value; st.page = 1; renderList(); } });
 
 // ---------------- 로그인·가입 ----------------
 let pendingEmail = '';
