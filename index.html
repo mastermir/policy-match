@@ -172,9 +172,35 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 .pmsg{margin-top:10px;font-size:13.5px;font-weight:600}.pmsg.bad{color:var(--bad)}.pmsg.good{color:var(--ok)}
 .pboot{position:fixed;inset:0;background:rgba(255,255,255,.92);z-index:60;display:none;place-items:center;font-weight:700;color:var(--brand)}.pboot.on{display:grid}
 .ptoast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f1b2d;color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:70;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}.ptoast.on{opacity:1}
+/* 비밀번호 입력 */
+.pmodal{max-height:92vh;overflow:auto}
+.pwbox{position:relative}.pwbox input{padding-right:58px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#eef2f7;border-radius:7px;padding:5px 8px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer}
+.plinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+.fld>label .note{font-weight:500}
+/* 관리자: 회원 관리 */
+.padmin{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;overflow:auto}.padmin.on{display:block}
+.pa-in{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+.pa-head{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:6px 0 10px;z-index:2}.pa-head h2{margin:0;font-size:22px}.pa-head .sp{flex:1}
+.pa-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.pa-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.pa-tools input{max-width:300px;margin-left:auto}
+.pa-list{display:grid;gap:10px}
+.pa-row{display:grid;grid-template-columns:minmax(0,1.6fr) 110px 150px minmax(0,1fr) auto;gap:12px;align-items:end;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pa-row.busy{opacity:.55;pointer-events:none}
+.pa-who b{font-size:15px}.pa-sub{font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-all}.pa-sub .warn{color:var(--bad)}
+.pa-f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink2)}.pa-f select,.pa-f input{padding:7px 9px;font-size:13.5px}
+.pa-act{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.ghost{background:transparent;color:var(--muted)}
+.pa-tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:2px;vertical-align:1px}
+.pa-tag.ok{background:#e3f6ec;color:#11824a}.pa-tag.wait{background:#fff3dc;color:#a35d00}.pa-tag.stop{background:#fde8e8;color:#b42323}.pa-tag.exp{background:#eceff3;color:#5b6676}.pa-tag.adm{background:#e8f1fb;color:var(--brand)}
+.pa-empty{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+.pa-add{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;max-width:640px}
+.pa-logs{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 10px;overflow:auto}.pa-logs table{width:100%;border-collapse:collapse;font-size:13px}
+.pa-logs th,.pa-logs td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.pa-logs td:last-child{white-space:normal}
+@media(max-width:900px){.pa-row{grid-template-columns:1fr 1fr}.pa-who,.pa-memo,.pa-act{grid-column:1/-1}.pa-act{justify-content:flex-start}.pa-tools input{max-width:none;margin-left:0}}
 </style></head>
 <body>
-<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.1-web</small></div><div class="sp"></div>
+<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.2-web</small></div><div class="sp"></div>
  <button class="tbtn" data-signup>가입 신청</button><button class="tbtn pri" data-login>회원 로그인</button></div></header>
 <section class="phero"><div class="phero-in"><div>
  <h1>정부지원사업 570개 중<br>우리 기업이 신청할 수 있는 사업만</h1>
@@ -190,7 +216,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 <div class="pdim" id="pdim"></div><div class="pmodal" id="pmodal" role="dialog" aria-modal="true"></div><div class="pboot" id="pboot">회원 데이터를 불러오는 중…</div><div class="ptoast" id="ptoast"></div>
 <template id="memberTpl">
 <header class="top"><div class="top-in">
- <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.1-web</small></div>
+ <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v18.2-web</small></div>
  <div class="badges"><span class="bdg">전국 사업 152 + 지역 창업 419</span><span class="bdg">기업마당 실시간 연동</span><span class="bdg">K-Startup API v02</span></div>
  <div class="sp"></div>
  <select id="profSel" class="tbtn" style="width:auto"></select>
@@ -1119,39 +1145,152 @@ function renderList() {
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-pcat]'); if (c) { st.cat = c.dataset.pcat; st.page = 1; renderList(); return; }
   const pg = e.target.closest('[data-pg^="pub:"]'); if (pg && !pg.disabled) { st.page = +pg.dataset.pg.split(':')[1]; renderList(); const t = $('#pcount'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-  if (e.target.closest('[data-login]')) return openModal('login');
-  if (e.target.closest('[data-signup]')) return openModal('signup');
+  const lk = e.target.closest('[data-login],[data-signup]'); if (lk) { e.preventDefault(); const i = $('#pmodal.on input[type=email]'); if (i && i.value) pendingEmail = i.value.trim(); return openModal(lk.hasAttribute('data-signup') ? 'signup' : 'login'); }
   if (e.target.closest('[data-pclose]') || e.target.id === 'pdim') return closeModal();
 });
 document.addEventListener('input', e => { if (e.target.id === 'pq') { st.q = e.target.value; st.page = 1; renderList(); } });
 document.addEventListener('change', e => { if (e.target.id === 'preg') { st.region = e.target.value; st.page = 1; renderList(); } });
 
-// ---------------- 로그인·가입 ----------------
+// ---------------- 로그인·가입·비밀번호 ----------------
 let pendingEmail = '';
-function openModal(kind) {
-  const m = $('#pmodal');
-  m.innerHTML = kind === 'signup' ? `<button class="x" data-pclose>✕</button><h2>회원 가입 신청</h2><p class="note">관리자 승인 후 이메일 인증코드로 로그인할 수 있습니다.</p>
-    <form id="fSignup"><div class="fld"><label>이메일 *</label><input type="email" name="email" required></div><div class="row2"><div class="fld"><label>이름</label><input type="text" name="name"></div><div class="fld"><label>회사</label><input type="text" name="company"></div></div>
-    <div class="fld"><label>연락처</label><input type="text" name="phone"></div><div class="fld"><label>문의 메모</label><input type="text" name="memo" placeholder="예) 정책자금 상담 희망"></div><button class="btn pri" style="width:100%">신청하기</button></form><p class="note" style="margin-top:10px">이미 승인되었나요? <a href="#" data-login>로그인</a></p>`
-  : `<button class="x" data-pclose>✕</button><h2>회원 로그인</h2><p class="note">등록된 이메일로 6자리 인증코드를 보내드립니다. 비밀번호가 필요 없습니다.</p>
-    <form id="fCode"><div class="fld"><label>이메일</label><input type="email" name="email" required value="${esc(pendingEmail)}" autocomplete="email"></div><button class="btn pri" style="width:100%" id="bSend">인증코드 받기</button></form>
-    <form id="fVerify" style="display:${pendingEmail ? 'block' : 'none'};margin-top:12px"><div class="fld"><label>인증코드 (메일 확인)</label><input type="text" name="code" inputmode="numeric" maxlength="6" placeholder="6자리" autocomplete="one-time-code"></div><button class="btn pri" style="width:100%">로그인</button></form>
-    <p class="note" style="margin-top:10px">회원이 아니신가요? <a href="#" data-signup>가입 신청</a></p><div id="pmsg" class="pmsg"></div>`;
-  $('#pdim').classList.add('on'); m.classList.add('on'); const f = m.querySelector('input'); if (f) f.focus();
+const PW_RULE = '8자 이상, 영문+숫자 포함';
+const pwBad = pw => (pw.length < 8 || pw.length > 64) ? '비밀번호는 8~64자로 입력하세요.' : (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) ? '비밀번호에 영문과 숫자를 모두 포함하세요.' : '';
+const pwField = (name, label, ac, ph) => `<div class="fld"><label>${label}</label><div class="pwbox"><input type="password" name="${name}" required minlength="8" maxlength="64" autocomplete="${ac}" placeholder="${ph || ''}"><button type="button" class="pweye" data-eye aria-label="비밀번호 보기">보기</button></div></div>`;
+function ensureShell() { // 회원 화면 전환 후에도 모달·알림 사용
+  if (!$('#pdim')) document.body.insertAdjacentHTML('beforeend', '<div class="pdim" id="pdim"></div><div class="pmodal" id="pmodal" role="dialog" aria-modal="true"></div><div class="ptoast" id="ptoast"></div>');
 }
-function closeModal() { $('#pdim').classList.remove('on'); $('#pmodal').classList.remove('on'); }
+function openModal(kind) {
+  ensureShell(); const m = $('#pmodal'); const em = esc(pendingEmail);
+  const H = {
+    signup: `<button class="x" data-pclose>✕</button><h2>회원 가입 신청</h2><p class="note">관리자 승인 후 설정한 비밀번호로 로그인할 수 있습니다.</p>
+      <form id="fSignup"><div class="fld"><label>이메일 *</label><input type="email" name="email" required value="${em}" autocomplete="email"></div>
+      ${pwField('password', `비밀번호 * <span class="note">(${PW_RULE})</span>`, 'new-password')}${pwField('password2', '비밀번호 확인 *', 'new-password')}
+      <div class="row2"><div class="fld"><label>이름</label><input type="text" name="name"></div><div class="fld"><label>회사</label><input type="text" name="company"></div></div>
+      <div class="fld"><label>연락처</label><input type="text" name="phone"></div><div class="fld"><label>문의 메모</label><input type="text" name="memo" placeholder="예) 정책자금 상담 희망"></div>
+      <button class="btn pri" style="width:100%">신청하기</button></form><p class="note" style="margin-top:10px">이미 회원인가요? <a href="#" data-login>로그인</a></p><div id="pmsg" class="pmsg"></div>`,
+    login: `<button class="x" data-pclose>✕</button><h2>회원 로그인</h2>
+      <form id="fLogin"><div class="fld"><label>이메일</label><input type="email" name="email" required value="${em}" autocomplete="username"></div>
+      ${pwField('password', '비밀번호', 'current-password')}<button class="btn pri" style="width:100%">로그인</button></form>
+      <div class="plinks"><a href="#" data-reset>처음 이용(비밀번호 설정) · 비밀번호 찾기</a><a href="#" data-signup>가입 신청</a></div><div id="pmsg" class="pmsg"></div>`,
+    reset: `<button class="x" data-pclose>✕</button><h2>비밀번호 설정 · 찾기</h2><p class="note">처음 이용하시거나 비밀번호를 잊으셨다면, 이메일로 받은 인증코드로 새 비밀번호를 설정하세요.</p>
+      <form id="fCode"><div class="fld"><label>이메일</label><input type="email" name="email" required value="${em}" autocomplete="username"></div><button class="btn" style="width:100%" id="bSend">인증코드 받기</button></form>
+      <form id="fReset" style="display:none;margin-top:12px"><div class="fld"><label>인증코드 (메일 확인)</label><input type="text" name="code" inputmode="numeric" maxlength="6" placeholder="6자리" autocomplete="one-time-code" required></div>
+      ${pwField('password', `새 비밀번호 <span class="note">(${PW_RULE})</span>`, 'new-password')}${pwField('password2', '새 비밀번호 확인', 'new-password')}<button class="btn pri" style="width:100%">비밀번호 설정</button></form>
+      <div class="plinks"><a href="#" data-login>로그인으로 돌아가기</a></div><div id="pmsg" class="pmsg"></div>`,
+    chpw: `<button class="x" data-pclose>✕</button><h2>비밀번호 변경</h2>
+      <form id="fChpw">${pwField('old', '현재 비밀번호', 'current-password')}${pwField('password', `새 비밀번호 <span class="note">(${PW_RULE})</span>`, 'new-password')}${pwField('password2', '새 비밀번호 확인', 'new-password')}
+      <button class="btn pri" style="width:100%">변경</button></form><div id="pmsg" class="pmsg"></div>`
+  };
+  m.innerHTML = H[kind] || H.login;
+  $('#pdim').classList.add('on'); m.classList.add('on');
+  const f = [...m.querySelectorAll('input')].find(i => !i.value) || m.querySelector('input'); if (f) f.focus();
+}
+function closeModal() { const d = $('#pdim'), m = $('#pmodal'); if (d) d.classList.remove('on'); if (m) m.classList.remove('on'); }
 const msg = (t, bad) => { const el = $('#pmsg'); if (el) { el.textContent = t; el.className = 'pmsg ' + (bad ? 'bad' : 'good'); } };
-document.addEventListener('submit', async e => {
-  e.preventDefault(); const f = e.target; const fd = Object.fromEntries(new FormData(f).entries()); const btn = f.querySelector('button'); btn.disabled = true;
-  try {
-    if (f.id === 'fSignup') { const r = await call('signup', fd); if (r.ok) { closeModal(); toast(r.message); } else toast(r.error || '신청 실패'); }
-    if (f.id === 'fCode') { pendingEmail = fd.email.trim(); const r = await call('requestCode', { email: pendingEmail });
-      if (r.ok) { $('#fVerify').style.display = 'block'; msg('인증코드를 메일로 보냈습니다. 10분 안에 입력하세요.'); $('#fVerify input').focus(); }
-      else { msg(r.error || '요청 실패', true); if (r.member === false) setTimeout(() => openModal('signup'), 1400); } }
-    if (f.id === 'fVerify') { const r = await call('verifyCode', { email: pendingEmail, code: fd.code });
-      if (r.ok) { setAuth({ token: r.token, email: r.email, name: r.name, exp: r.exp }); closeModal(); await enterMember(); } else msg(r.error || '인증 실패', true); }
-  } catch (err) { toast('서버에 연결하지 못했습니다'); } finally { btn.disabled = false; }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { e.preventDefault(); const i = $('#pmodal input[type=email]'); if (i && i.value) pendingEmail = i.value.trim(); openModal('reset'); }
+  const eye = e.target.closest('[data-eye]'); if (eye) { const i = eye.previousElementSibling; const show = i.type === 'password'; i.type = show ? 'text' : 'password'; eye.textContent = show ? '숨김' : '보기'; }
 });
+async function signedIn(r) { setAuth({ token: r.token, email: r.email, name: r.name, exp: r.exp, admin: !!r.admin }); closeModal(); await enterMember(); }
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!['fSignup', 'fLogin', 'fCode', 'fReset', 'fChpw'].includes(f.id)) return;
+  e.preventDefault(); const fd = Object.fromEntries(new FormData(f).entries()); const btn = f.querySelector('button:not([data-eye])');
+  if (fd.password2 != null) { const bad = pwBad(fd.password || ''); if (bad) return msg(bad, true); if (fd.password !== fd.password2) return msg('비밀번호 확인이 일치하지 않습니다.', true); }
+  btn.disabled = true;
+  try {
+    if (f.id === 'fSignup') { const r = await call('signup', { email: fd.email, password: fd.password, name: fd.name, company: fd.company, phone: fd.phone, memo: fd.memo }); if (r.ok) { closeModal(); toast(r.message); } else msg(r.error || '신청 실패', true); }
+    if (f.id === 'fLogin') { pendingEmail = fd.email.trim(); msg('확인 중…'); const r = await call('login', { email: pendingEmail, password: fd.password });
+      if (r.ok) await signedIn(r);
+      else if (r.needPw) { openModal('reset'); msg(r.error, true); }
+      else { msg(r.error || '로그인 실패', true); if (r.member === false) setTimeout(() => openModal('signup'), 1400); } }
+    if (f.id === 'fCode') { pendingEmail = fd.email.trim(); const r = await call('requestCode', { email: pendingEmail });
+      if (r.ok) { $('#fReset').style.display = 'block'; msg('인증코드를 메일로 보냈습니다. 10분 안에 입력하세요.'); $('#fReset input').focus(); }
+      else { msg(r.error || '요청 실패', true); if (r.member === false) setTimeout(() => openModal('signup'), 1400); } }
+    if (f.id === 'fReset') { const r = await call('resetPassword', { email: pendingEmail, code: fd.code, password: fd.password });
+      if (r.ok && r.token) { toast('비밀번호가 설정되었습니다'); await signedIn(r); } else if (r.ok) { closeModal(); toast(r.message); } else msg(r.error || '설정 실패', true); }
+    if (f.id === 'fChpw') { const a = getAuth(); const r = await call('changePassword', { token: a && a.token, old: fd.old, password: fd.password });
+      if (r.ok) { closeModal(); toast(r.message); } else if (r.auth === false) logout(); else msg(r.error || '변경 실패', true); }
+  } catch (err) { msg('서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.', true); } finally { btn.disabled = false; }
+});
+
+// ---------------- 관리자: 회원 관리 ----------------
+const AD = { members: [], logs: [], filter: '대기', q: '', view: 'members', me: '' };
+const fmtDT = s => { if (!s) return '—'; const d = new Date(s); return isNaN(d) ? s : `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const todayYmd = () => { const d = new Date(Date.now() + 9 * 3600e3); return d.toISOString().slice(0, 10); };
+const memState = m => m.status === '승인' && m.exp && m.exp < todayYmd() ? '만료' : m.status;
+const ACT = { login: '로그인', badPassword: '비밀번호 오류', signup: '가입 신청', requestCode: '인증코드 요청', badCode: '인증코드 오류', setPassword: '비밀번호 설정', changePassword: '비밀번호 변경', adminUpdate: '관리자 변경', adminAdd: '관리자 회원 추가', adminResetPw: '비밀번호 초기화', error: '오류' };
+async function adminCall(action, payload) { const a = getAuth(); const r = await call(action, Object.assign({ token: a && a.token }, payload || {})); if (r.auth === false) { toast('로그인이 만료되었습니다'); logout(); } return r; }
+async function openAdmin() {
+  ensureShell();
+  if (!$('#padmin')) document.body.insertAdjacentHTML('beforeend', '<div class="padmin" id="padmin" role="dialog" aria-modal="true" aria-label="회원 관리"></div>');
+  const P = $('#padmin'); P.classList.add('on'); document.body.style.overflow = 'hidden';
+  P.innerHTML = '<div class="pa-in"><div class="pa-head"><h2>👥 회원 관리</h2><button class="btn" data-adclose>닫기 ✕</button></div><div class="pa-load">불러오는 중…</div></div>';
+  await adminLoad();
+}
+async function adminLoad() {
+  try { const r = await adminCall('adminList'); if (!r.ok) { toast(r.error || '불러오기 실패'); return closeAdmin(); }
+    AD.members = r.members; AD.logs = r.logs; AD.me = r.me;
+    if (AD.filter === '대기' && !AD.members.some(m => m.status === '대기')) AD.filter = '전체';
+    renderAdmin(); } catch (e) { toast('서버에 연결하지 못했습니다'); }
+}
+function closeAdmin() { const P = $('#padmin'); if (P) P.classList.remove('on'); document.body.style.overflow = ''; }
+function renderAdmin() {
+  const P = $('#padmin'); if (!P) return;
+  const M = AD.members; const cnt = k => k === '전체' ? M.length : M.filter(m => memState(m) === k).length;
+  const q = AD.q.trim().toLowerCase();
+  const L = M.filter(m => (AD.filter === '전체' || memState(m) === AD.filter) && (!q || [m.email, m.name, m.company, m.phone, m.memo].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (a.status === '대기' ? 0 : 1) - (b.status === '대기' ? 0 : 1) || String(b.applied).localeCompare(String(a.applied)));
+  const st = s => ({ 승인: 'ok', 대기: 'wait', 중지: 'stop', 만료: 'exp' }[s] || '');
+  const rows = L.map(m => `<div class="pa-row" data-em="${esc(m.email)}">
+    <div class="pa-who"><b>${esc(m.name || '(이름 없음)')}</b>${m.admin ? ' <span class="pa-tag adm">관리자</span>' : ''} <span class="pa-tag ${st(memState(m))}">${esc(memState(m))}</span>
+      <div class="pa-sub">${esc(m.email)}${m.company ? ' · ' + esc(m.company) : ''}${m.phone ? ' · ' + esc(m.phone) : ''}</div>
+      <div class="pa-sub">신청 ${esc(m.applied || '—')} · 최근 로그인 ${fmtDT(m.last)} · 비밀번호 ${m.hasPw ? '설정됨' : '<b class="warn">미설정</b>'}</div></div>
+    <label class="pa-f"><span>상태</span><select data-f="status" ${m.admin && m.email === AD.me ? 'disabled' : ''}>${['승인', '대기', '중지'].map(s => `<option ${m.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+    <label class="pa-f"><span>만료일</span><input type="date" data-f="exp" value="${esc(/^\d{4}-\d{2}-\d{2}$/.test(m.exp) ? m.exp : '')}"></label>
+    <label class="pa-f pa-memo"><span>메모</span><input type="text" data-f="memo" value="${esc(m.memo)}" maxlength="120"></label>
+    <div class="pa-act">${m.status === '대기' ? `<button class="btn pri sm" data-adquick="승인">✔ 승인</button>` : ''}<button class="btn sm" data-adsave>저장</button>
+      ${m.email !== AD.me ? `<button class="btn sm" data-adquick="${m.status === '중지' ? '승인' : '중지'}">${m.status === '중지' ? '재개' : '중지'}</button>` : ''}
+      ${m.hasPw ? `<button class="btn sm ghost" data-adpw title="본인이 이메일 인증으로 새 비밀번호를 설정하게 됩니다">비번 초기화</button>` : ''}</div></div>`).join('') || '<div class="pa-empty">해당하는 회원이 없습니다.</div>';
+  const logs = AD.logs.map(l => `<tr><td>${fmtDT(l.at)}</td><td>${esc(l.email)}</td><td>${esc(ACT[l.act] || l.act)}</td><td>${esc(l.note)}</td></tr>`).join('');
+  P.innerHTML = `<div class="pa-in"><div class="pa-head"><h2>👥 회원 관리</h2><div class="sp"></div><button class="btn sm" data-adreload>새로고침</button><button class="btn" data-adclose>닫기 ✕</button></div>
+    <div class="pa-tabs"><button class="tab ${AD.view === 'members' ? 'on' : ''}" data-adview="members">회원 목록<span class="c">${M.length}</span></button><button class="tab ${AD.view === 'add' ? 'on' : ''}" data-adview="add">회원 직접 추가</button><button class="tab ${AD.view === 'logs' ? 'on' : ''}" data-adview="logs">이용 기록</button></div>
+    ${AD.view === 'members' ? `<div class="pa-tools">${['대기', '승인', '중지', '만료', '전체'].map(k => `<button class="chip ${AD.filter === k ? 'on' : ''}" data-adf="${k}">${k} ${cnt(k)}</button>`).join('')}<input type="text" id="adq" placeholder="이름·이메일·회사·메모 검색" value="${esc(AD.q)}"></div>
+      <div class="pa-list">${rows}</div><p class="note">상태 <b>승인</b> = 로그인 가능 · <b>대기</b> = 가입 신청(승인 전) · <b>중지</b> = 즉시 차단. 만료일을 넣으면 그날까지만 이용할 수 있고, 비우면 기간 제한이 없습니다. 승인하면 회원에게 안내 메일이 갑니다.</p>`
+    : AD.view === 'add' ? `<form id="fAdAdd" class="pa-add"><p class="note">고객사 담당자를 미리 등록해 두면, 본인이 로그인 창의 「처음 이용(비밀번호 설정)」에서 이메일 인증 후 비밀번호를 정하고 바로 이용합니다.</p>
+      <div class="row2"><div class="fld"><label>이메일 *</label><input type="email" name="email" required></div><div class="fld"><label>이름</label><input type="text" name="name"></div></div>
+      <div class="row2"><div class="fld"><label>회사</label><input type="text" name="company"></div><div class="fld"><label>연락처</label><input type="text" name="phone"></div></div>
+      <div class="row2"><div class="fld"><label>상태</label><select name="status"><option>승인</option><option>대기</option></select></div><div class="fld"><label>만료일 (선택)</label><input type="date" name="exp"></div></div>
+      <div class="fld"><label>메모</label><input type="text" name="memo" placeholder="예) 벤처온 고객사"></div><button class="btn pri">등록</button></form>`
+    : `<div class="pa-logs"><table><thead><tr><th>시각</th><th>이메일</th><th>동작</th><th>비고</th></tr></thead><tbody>${logs || '<tr><td colspan="4">기록 없음</td></tr>'}</tbody></table><p class="note">최근 150건</p></div>`}</div>`;
+}
+async function adminSave(row, override) {
+  const em = row.dataset.em; const v = f => row.querySelector(`[data-f="${f}"]`);
+  const payload = { email: em, status: override || v('status').value, exp: v('exp').value, memo: v('memo').value };
+  row.classList.add('busy');
+  try { const r = await adminCall('adminUpdate', payload); toast(r.ok ? (override ? `${em} → ${override}` : r.message) : (r.error || '저장 실패')); if (r.ok) await adminLoad(); }
+  catch (e) { toast('서버에 연결하지 못했습니다'); } finally { row.classList.remove('busy'); }
+}
+document.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.closest('[data-admin]')) return openAdmin();
+  if (t.closest('[data-chpw]')) return openModal('chpw');
+  if (!t.closest('#padmin')) return;
+  if (t.closest('[data-adclose]')) return closeAdmin();
+  if (t.closest('[data-adreload]')) return adminLoad();
+  const v = t.closest('[data-adview]'); if (v) { AD.view = v.dataset.adview; return renderAdmin(); }
+  const f = t.closest('[data-adf]'); if (f) { AD.filter = f.dataset.adf; return renderAdmin(); }
+  const row = t.closest('.pa-row'); if (!row) return;
+  if (t.closest('[data-adsave]')) return adminSave(row);
+  const qk = t.closest('[data-adquick]'); if (qk) return adminSave(row, qk.dataset.adquick);
+  if (t.closest('[data-adpw]')) { if (!confirmInline(t.closest('[data-adpw]'))) return; const r = await adminCall('adminResetPw', { email: row.dataset.em }); toast(r.ok ? r.message : (r.error || '실패')); if (r.ok) adminLoad(); }
+});
+function confirmInline(btn) { if (btn.dataset.sure) return true; btn.dataset.sure = '1'; btn.textContent = '한 번 더 누르면 초기화'; setTimeout(() => { if (btn.isConnected) { delete btn.dataset.sure; btn.textContent = '비번 초기화'; } }, 4000); return false; }
+document.addEventListener('input', e => { if (e.target.id === 'adq') { AD.q = e.target.value; const pos = e.target.selectionStart; renderAdmin(); const i = $('#adq'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'fAdAdd') return; e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target).entries()); const b = e.target.querySelector('button'); b.disabled = true;
+  try { const r = await adminCall('adminAdd', fd); toast(r.ok ? r.message : (r.error || '등록 실패')); if (r.ok) { AD.view = 'members'; AD.filter = '전체'; await adminLoad(); } } catch (err) { toast('서버에 연결하지 못했습니다'); } finally { b.disabled = false; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#padmin.on')) closeAdmin(); else closeModal(); } });
 
 // ---------------- 회원 앱 부팅 ----------------
 async function enterMember() {
@@ -1164,7 +1303,8 @@ async function enterMember() {
     window.__PM_BACKEND = { live: async url => { const j = await call('live', { token: a.token, url }); if (j && j.auth === false) { logout(); throw new Error('로그인 만료'); } return j; } };
     document.body.innerHTML = $('#memberTpl') ? $('#memberTpl').innerHTML : window.__MEMBER_HTML__;
     const top = document.querySelector('.top-in');
-    top.insertAdjacentHTML('beforeend', `<span class="bdg" title="${esc(a.email)}">👤 ${esc(a.name || a.email)}</span><button class="tbtn" id="bLogout">로그아웃</button>`);
+    top.insertAdjacentHTML('beforeend', `<span class="bdg" title="${esc(a.email)}">👤 ${esc(a.name || a.email)}</span>${a.admin ? '<button class="tbtn pri" data-admin id="bAdmin">👥 회원 관리</button>' : ''}<button class="tbtn" data-chpw id="bChpw">비밀번호 변경</button><button class="tbtn" id="bLogout">로그아웃</button>`);
+    ensureShell();
     document.getElementById('bLogout').addEventListener('click', logout);
     window.__startApp(); return true;
   } catch (err) { $('#pboot').classList.remove('on'); toast('회원 데이터를 불러오지 못했습니다'); return false; }
