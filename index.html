@@ -217,6 +217,19 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 .lever summary{grid-template-columns:62px minmax(0,1fr) 160px}
 @media(max-width:560px){.lever summary{grid-template-columns:48px minmax(0,1fr)}.lever summary>*:nth-child(n+3){grid-column:1/-1}}
 
+/* ===== v24 ===== */
+.stale{margin:0 0 10px;padding:10px 14px;border:1px solid #f1d38a;background:#fff8e6;border-radius:12px;font-size:13px;color:#6b4a00}
+.calc.warn{background:var(--badbg);color:var(--bad)}
+.agenda{flex-basis:100%;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+.agenda summary{cursor:pointer;font-size:13px;font-weight:700}.agenda summary b{color:var(--pri,#1f4fbf)}
+.aglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px;margin-top:8px}
+.ag{display:flex;align-items:center;gap:8px;text-align:left;font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;min-width:0}
+.ag:hover,.ag:focus-visible{border-color:#9db4f0;background:#f6f8ff}.ag b{flex:none;min-width:58px}.ag .k{flex:none;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.ag .k.op{background:#e8efff;color:#2447b8}.ag .k.dl{background:#e7f6ee;color:#11824a}.ag.hot .k.dl{background:var(--badbg);color:var(--bad)}.ag .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+[data-id][role="button"]:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:2px solid #1f4fbf;outline-offset:2px}
+@media(max-width:560px){.aglist{grid-template-columns:1fr}}
+@media print{.agenda,.stale,.winbar{display:none}}
+
 .phero{background:#0f1b2d;color:#fff;padding:40px 20px 34px}
 .phero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 @media(max-width:900px){.phero-in{grid-template-columns:1fr}}
@@ -263,7 +276,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 @media(max-width:900px){.pa-row{grid-template-columns:1fr 1fr}.pa-who,.pa-memo,.pa-act{grid-column:1/-1}.pa-act{justify-content:flex-start}.pa-tools input{max-width:none;margin-left:0}}
 </style></head>
 <body>
-<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v23-web</small></div><div class="sp"></div>
+<header class="top"><div class="top-in"><div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v24-web</small></div><div class="sp"></div>
  <button class="tbtn" data-signup>가입 신청</button><button class="tbtn pri" data-login>회원 로그인</button></div></header>
 <section class="phero"><div class="phero-in"><div>
  <h1>정부지원사업 <span id="pNall">585</span>개 중<br>우리 기업이 신청할 수 있는 사업만</h1>
@@ -279,7 +292,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
 <div class="pdim" id="pdim"></div><div class="pmodal" id="pmodal" role="dialog" aria-modal="true"></div><div class="pboot" id="pboot">회원 데이터를 불러오는 중…</div><div class="ptoast" id="ptoast"></div>
 <template id="memberTpl">
 <header class="top"><div class="top-in">
- <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v23-web</small></div>
+ <div class="logo"><div class="mk">🧭</div>정부지원 맞춤 매칭<small>v24-web</small></div>
  <div class="badges"><span class="bdg">전국 사업 152 + 지역 창업 419</span><span class="bdg">기업마당 실시간 연동</span><span class="bdg">K-Startup API v02</span></div>
  <div class="sp"></div>
  <select id="profSel" class="tbtn" style="width:auto"></select>
@@ -297,7 +310,7 @@ details.excl summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(
  <section id="results" aria-label="매칭 결과">
   <div class="stats" id="stats"></div>
   <div class="tabs" id="tabs"></div>
-  <div class="tools"><input type="text" id="q" placeholder="🔍 사업명·기관·지원내용 검색"><select id="sort"><option value="score">추천순</option><option value="month">공고 시기순</option><option value="win">접수 임박순</option><option value="name">가나다순</option></select>
+  <div class="tools"><input type="text" id="q" aria-label="판정 결과 안에서 검색" placeholder="🔍 사업명·기관·지원내용 검색"><select id="sort"><option value="score">추천순</option><option value="month">공고 시기순</option><option value="win">접수 임박순</option><option value="name">가나다순</option></select>
    <div class="tg"><button class="chip" data-tg="eligible">✅ 신청 가능</button><button class="chip" data-tg="check">⚠️ 조건 확인</button></div></div>
   <div id="out"></div>
   <p class="note" style="margin-top:22px">데이터: 2027년 공고 기준 — 창업지원사업 통합공고(제2026-693호), 중소기업 정책자금 융자계획(제2026-686호), 소상공인 지원사업 통합공고(제2026-702호), 소상공인 정책자금 융자사업 공고(제2026-705호), 수출지원사업 통합공고(제2026-667호), 중소기업 기술개발 통합공고(제2026-681호), 산업기술혁신사업 통합 시행계획, 스마트공장·공정자동화·로봇활용 공고 · 기업마당 접수중 공고(2026-12-14 수집). 자동 판정은 1차 참고용이며 최종 자격은 개별 공고문으로 확인하세요. 문의: 중소벤처기업부 1357</p>
@@ -666,8 +679,19 @@ const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS_PREFIX = 'policyMatch:', LEGACY_PREFIXES = ['pm17:']; // 버전이 바뀌어도 같은 저장소를 사용
 (function migrate() { try { if (localStorage.getItem(LS_PREFIX + '__migrated')) return; LEGACY_PREFIXES.forEach(pf => { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(pf)) { const nk = LS_PREFIX + k.slice(pf.length); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); } } }); localStorage.setItem(LS_PREFIX + '__migrated', '1'); } catch (e) {} })();
-const LS = { get(k, d) { try { const v = localStorage.getItem(LS_PREFIX + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+const LS = { get(k, d) { try { const v = localStorage.getItem(LS_PREFIX + k); if (!v) return d; const o = JSON.parse(v); // v24: 저장값이 손상됐거나 형태가 다르면 기본값
+               if (Array.isArray(d)) return Array.isArray(o) ? o : d; if (d && typeof d === 'object') return o && typeof o === 'object' && !Array.isArray(o) ? o : d; return o; } catch (e) { return d; } },
              set(k, v) { try { localStorage.setItem(LS_PREFIX + k, JSON.stringify(v)); } catch (e) {} } };
+// v24: CSV를 엑셀로 열 때 =, +, -, @ 로 시작하는 글자가 수식으로 실행되지 않도록 앞에 ' 를 붙임 (숫자·'-' 한 글자는 그대로)
+const csvSafe = c => { const t = String(c == null ? '' : c); return /^[=+\-@\t\r]/.test(t) && t.length > 1 && !/^-?[\d,.]+$/.test(t) ? "'" + t : t; };
+// v24: '5억', '1억 5천만', '3천만', '1.5억' → 숫자. 단위가 없으면 null
+function koNum(v) {
+  let t = String(v == null ? '' : v).replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/[,\s원명]/g, ''); if (!/[조억만천백]/.test(t) || /[^\d.조억만천백]/.test(t)) return null;
+  const small = x => { if (!x) return 0; let n = 0, m, last = 0; const re = /(\d+(?:\.\d+)?)?(천|백)/g; while ((m = re.exec(x))) { n += (m[1] === undefined ? 1 : parseFloat(m[1])) * (m[2] === '천' ? 1000 : 100); last = re.lastIndex; } const tail = x.slice(last); if (tail) { if (!/^\d+(\.\d+)?$/.test(tail)) return NaN; n += parseFloat(tail); } return n; };
+  let total = 0; for (const [u, mul] of [['조', 1e12], ['억', 1e8], ['만', 1e4]]) { const i = t.indexOf(u); if (i >= 0) { const part = t.slice(0, i); const n = part ? small(part) : 1; if (isNaN(n)) return null; total += n * mul; t = t.slice(i + 1); } }
+  if (t) { const n = small(t); if (isNaN(n)) return null; total += n; }
+  return total > 0 && total < 1e16 ? Math.round(total) : null;
+}
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); };
 
 // ---------------- 상수 ----------------
@@ -706,7 +730,7 @@ const BLANK = {status:'op',companyName:'',bizForm:'법인',industry:'',detailedI
 
 // ---------------- 상태 ----------------
 let form = Object.assign({}, BLANK, LS.get('form', {}));
-let state = { tab: 'all', step: 1, show: { eligible: true, check: true }, q: '', sort: 'score', win: '', results: [], profile: null, live: LS.get('liveCache', null) };
+let state = { tab: 'all', step: 1, show: { eligible: true, check: true }, q: '', sort: 'score', win: '', results: [], profile: null, live: (v => v && typeof v === 'object' && Array.isArray(v.items) && v.items.every(it => it && typeof it === 'object') ? v : null)(LS.get('liveCache', null)) };
 let favs = LS.get('favs', {}); let cmp = [];
 const regsOf = g => g.regions || (g.region ? [g.region] : []); // 전남광주통합특별시 사업은 광주·전남 모두에 해당
 const BUILTIN_CFG = Object.assign({ ks: '', bz: '', proxy: '' }, window.__BUILTIN_CFG__ || {}); // 빌드 시 config.local.json에서 자동 주입
@@ -738,7 +762,7 @@ function renderForm() {
     <div class="fld"><label>대표자 성별</label><select data-k="gender">${opts(['남성','여성'], f.gender)}</select></div></div>`;
   $('#s2').innerHTML = pre ? `<div class="note" style="margin-bottom:12px">예비창업자는 규모·실적 입력 없이 매칭됩니다. 신용 정보만 입력하면 융자·보증 판단에 반영돼요.</div>${creditFld(f)}` : `
    <div class="row2"><div class="fld"><label>상시근로자 수</label><div class="won"><input type="text" inputmode="numeric" data-k="employees" data-num value="${esc(f.employees)}" placeholder="0"><span>명</span></div></div>
-    <div class="fld"><label>연매출액 (직전년도)</label><div class="won"><input type="text" inputmode="numeric" data-k="revenue" data-num value="${esc(f.revenue)}" placeholder="0"><span>원</span></div></div></div>
+    <div class="fld"><label>연매출액 (직전년도)</label><div class="won"><input type="text" inputmode="numeric" data-k="revenue" data-num value="${esc(f.revenue)}" placeholder="0"><span>원</span></div><div class="hint">「5억」「1억 5천만」처럼 적어도 됩니다</div></div></div>
    <div class="row2"><div class="fld"><label>수출실적 (최근 1년)</label><div class="won"><input type="text" inputmode="numeric" data-k="exportAmount" data-num value="${esc(f.exportAmount)}" placeholder="0"><span>원</span></div><div class="hint">10만불 ≈ 1.3~1.5억원</div></div>
     <div class="fld"><label>R&D 투자액 (연간)</label><div class="won"><input type="text" inputmode="numeric" data-k="rdInvestment" data-num value="${esc(f.rdInvestment)}" placeholder="0"><span>원</span></div></div></div>
    <div class="row2"><div class="fld"><label>기존 사업자 대출</label><div class="won"><input type="text" inputmode="numeric" data-k="existingLoan" data-num value="${esc(f.existingLoan)}" placeholder="0"><span>원</span></div></div>${creditFld(f)}</div>`;
@@ -753,8 +777,9 @@ function renderForm() {
 function creditFld(f) { return `<div class="fld"><label>대표자 개인신용 (NCB)</label><select data-k="creditScore">${opts(CREDIT, f.creditScore)}</select></div>`; }
 function updateCalc() {
   const p = E.buildProfile(form); state.profile = p;
-  if ($('#ageCalc')) $('#ageCalc').innerHTML = form.estDate ? `<span class="calc">업력 ${E.fmtYears(p.companyAge)}</span>` : '';
-  if ($('#ceoCalc')) $('#ceoCalc').innerHTML = p.ceoAge !== null ? `<span class="calc">만 ${p.ceoAge}세${p.ceoAge <= 39 ? ' · 청년' : p.ceoAge >= 40 ? ' · 중장년' : ''}</span>` : '';
+  const tdy0 = new Date(window.__TODAY__ || Date.now()); const futureEst = form.estDate && new Date(form.estDate) > tdy0; // v24: 이상값 안내
+  if ($('#ageCalc')) $('#ageCalc').innerHTML = form.estDate ? (futureEst ? '<span class="calc warn">설립일이 오늘보다 뒤입니다 — 업력 0으로 계산합니다. 창업 전이면 「예비창업자」를 선택하세요.</span>' : p.companyAge > 100 ? '<span class="calc warn">설립일을 확인하세요 (업력 100년 초과)</span>' : `<span class="calc">업력 ${E.fmtYears(p.companyAge)}</span>`) : '';
+  if ($('#ceoCalc')) $('#ceoCalc').innerHTML = p.ceoAge !== null ? (p.ceoAge < 15 || p.ceoAge > 100 ? '<span class="calc warn">대표자 생년월일을 확인하세요</span>' : `<span class="calc">만 ${p.ceoAge}세${p.ceoAge <= 39 ? ' · 청년' : p.ceoAge >= 40 ? ' · 중장년' : ''}</span>`) : '';
   const doms = [...p.domainSet].map(d => E.DOMAIN_LABEL[d]).join(', ') || '없음';
   $('#judge').innerHTML = `<h4>🧭 자동 판정 (공고 기준)</h4><div class="kv">
    <b>기업 규모</b><span>${p.status === 'pre' ? '예비창업자' : `${esc(p.size)}${p.isMid ? '' : ' (중소기업)'}`}</span>
@@ -769,13 +794,16 @@ let tmr;
 function changed(rerender) { LS.set('form', form); if (rerender) renderForm(); else updateCalc(); clearTimeout(tmr); tmr = setTimeout(run, 160); }
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.k; if (!k) return;
-  if (e.target.hasAttribute('data-num')) { const pos = e.target.value.length; const raw = e.target.value.replace(/[^\d]/g, ''); e.target.value = raw ? Number(raw).toLocaleString() : ''; }
+  if (e.target.hasAttribute('data-num')) {
+    if (/[조억만천백]/.test(e.target.value)) { const n = koNum(e.target.value); form[k] = n != null ? n.toLocaleString() : e.target.value.replace(/[^\d]/g, ''); e.target.dataset.ko = '1'; changed(false); return; } // v24: '5억'처럼 단위를 쓰는 동안은 글자를 지우지 않음
+    const raw = e.target.value.replace(/[^\d]/g, ''); e.target.value = raw ? Number(raw).toLocaleString() : ''; }
   form[k] = e.target.value;
   if (k === 'industry') { form.detailedIndustry = ''; changed(true); return; }
   if (k === 'region') { form.sigungu = ''; changed(true); return; }
   changed(e.target.tagName === 'SELECT' && k === 'detailedIndustry');
 });
-document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k && e.target.tagName === 'SELECT' && !['industry','region'].includes(k)) { form[k] = e.target.value; changed(k === 'detailedIndustry'); } });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.k; if (k && e.target.dataset.ko) { delete e.target.dataset.ko; e.target.value = form[k] || ''; if (form[k]) toast(`${form[k]}${k === 'employees' ? '명' : '원'}으로 입력했습니다`); return; }
+  if (k && e.target.tagName === 'SELECT' && !['industry','region'].includes(k)) { form[k] = e.target.value; changed(k === 'detailedIndustry'); } });
 document.addEventListener('click', e => {
   const pgb = e.target.closest('[data-pg]');
   if (pgb && !pgb.disabled && /^(res|live|cat):/.test(pgb.dataset.pg)) { const [k, n] = pgb.dataset.pg.split(':'); (state.pages || (state.pages = {}))[k] = +n; renderResults(); const o = $('#tabs') || $('#out'); if (o) o.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
@@ -832,7 +860,7 @@ function renderResults() {
   $('#stats').innerHTML = [['ok', nE, '신청 가능', 'eligible'], ['ck', nC, '조건 확인 필요', 'check'], ['no', nX, '제외 (사유 표시)', 'excl'], ['lv', nL, '실시간 공고 (적합)', 'live']]
     .map(([c, v, l, k]) => `<button class="stat ${c}" data-stat="${k}"><div class="v">${ready() || k === 'live' ? v : '–'}</div><div class="l">${l}</div></button>`).join(''); // v23: 기업 정보 입력 전에는 판정 수를 보이지 않음
   const cnt = t => t === 'catalog' ? ALL.length : (t === 'strategy' || t === 'batch' || t === 'y27' || t === 'cmp27') ? '' : (!ready() && t !== 'fav') ? '' : t === 'live' ? nL : t === 'fav' ? Object.keys(favs).length : R.filter(x => x.e.status !== 'ineligible' && (t === 'all' ? (!x.g.regional || isMyRegion(x.g)) : t === 'region' ? (x.g.regional && isMyRegion(x.g)) : (x.g.category === t && (!x.g.regional || isMyRegion(x.g))))).length;
-  $('#tabs').innerHTML = CAT_TABS.map(([k, l]) => `<button class="tab ${state.tab===k?'on':''}" data-tab="${k}">${l}<span class="c">${cnt(k)}</span></button>`).join('');
+  $('#tabs').setAttribute('role', 'tablist'); $('#tabs').innerHTML = CAT_TABS.map(([k, l]) => `<button class="tab ${state.tab===k?'on':''}" role="tab" aria-selected="${state.tab===k}" data-tab="${k}">${l}<span class="c">${cnt(k)}</span></button>`).join('');
   const tl = $('.tools'); if (tl) tl.style.display = ['strategy', 'batch', 'catalog', 'y27', 'cmp27'].includes(state.tab) ? 'none' : '';
   if (state.tab === 'catalog') return renderCatalog();
   if (state.tab === 'y27') return renderY27();
@@ -848,10 +876,10 @@ function renderResults() {
   const base = list.filter(x => (x.e.status === 'eligible' && state.show.eligible) || (x.e.status === 'check' && state.show.check));
   const wc = base.reduce((m, x) => { const b = winBucket(x.g); m[b] = (m[b] || 0) + 1; return m; }, {}); if (state.win && !wc[state.win]) state.win = '';
   const shown = sorted(base.filter(x => !state.win || winBucket(x.g) === state.win));
-  const winbar = base.length ? `<div class="winbar"><span class="wl">📅 접수 상태</span><span class="chip ${!state.win ? 'on' : ''}" data-win="">전체 ${base.length}</span>${['now', 'soon', 'sched', 'always', 'later', 'closed'].filter(k => wc[k]).map(k => `<span class="chip ${state.win === k ? 'on' : ''} w-${k}" data-win="${k}" title="${WIN_L[k]}">${WIN_S[k]} ${wc[k]}</span>`).join('')}<span class="note">오늘(${NOW().getMonth() + 1}월 ${NOW().getDate()}일) 기준 · 「곧 접수 시작」은 공고에 접수 시작일이 적힌 사업, 「이번 달·다음 달 예정」은 통합공고의 예정 월 기준이라 개별 공고로 날짜를 확인해야 합니다</span></div>` : '';
+  const winbar = base.length ? `<div class="winbar"><span class="wl">📅 접수 상태</span><span class="chip ${!state.win ? 'on' : ''}" data-win="">전체 ${base.length}</span>${['now', 'soon', 'sched', 'always', 'later', 'closed'].filter(k => wc[k]).map(k => `<span class="chip ${state.win === k ? 'on' : ''} w-${k}" data-win="${k}" title="${WIN_L[k]}">${WIN_S[k]} ${wc[k]}</span>`).join('')}${agendaHTML(base)}<span class="note">오늘(${NOW().getMonth() + 1}월 ${NOW().getDate()}일) 기준 · 공고 데이터 ${esc(D.builtAt)} · 「곧 접수 시작」은 공고에 접수 시작일이 적힌 사업, 「이번 달·다음 달 예정」은 통합공고의 예정 월 기준이라 개별 공고로 날짜를 확인해야 합니다</span></div>` : '';
   const excl = list.filter(x => x.e.status === 'ineligible');
   const pgR = paged(shown, 'res', [state.tab, q, state.sort, state.win, state.show.eligible, state.show.check, shown.length, shown[0] && shown[0].g.id].join('|'));
-  let html = winbar + (shown.length ? `<div class="list">${pgR.items.map(card).join('')}</div>${pgR.pager}` : `<div class="panel empty">조건에 맞는 사업이 없습니다.</div>`);
+  let html = staleNote() + winbar + (shown.length ? `<div class="list">${pgR.items.map(card).join('')}</div>${pgR.pager}` : `<div class="panel empty">조건에 맞는 사업이 없습니다.</div>`);
   if (excl.length) {
     html += `<details class="excl" ${state.openExcl ? 'open' : ''}><summary>🚫 제외된 사업 ${excl.length}개 — 제외 사유 보기 (판정 검증용)</summary>${excl.sort((a, b) => a.g.name.localeCompare(b.g.name, 'ko')).map(x => `<div class="exrow" data-id="${x.g.id}"><b>${esc(x.g.name)}${x.g.regional ? ` <span class="pill n">${esc(x.g.region||'')}</span>` : ''}</b><span class="rs">${esc(x.e.fail.join(' · '))}</span></div>`).join('')}</details>`;
   }
@@ -933,7 +961,7 @@ function renderCatalog() {
   const cntBy = (skip, f) => catBase(skip).reduce((m, g) => { const k = f(g); if (k) m[k] = (m[k] || 0) + 1; return m; }, {});
   const pc = cntBy('policy', g => g.policy), tc = cntBy('ptype', g => g.ptype), mc = cntBy('month', g => g.annMonth || (g.no && g.y === 2027 && g.recruit !== false ? 'none' : ''));
   const mkeys = Object.keys(mc).filter(k => k !== 'none').sort();
-  const wcc = cntBy('win', g => winBucket(g));
+  const wcc = cntBy('win', g => winBucket(g)); const stale = staleNote();
   const sig = ['cat', CATF.q, CATF.cat, CATF.region, CATF.org, CATF.stage, CATF.judge, CATF.sort, CATF.policy, CATF.ptype, CATF.month, CATF.only, CATF.win, L.length].join('|');
   const pg = paged(L, 'cat', sig);
   const row = g => { const e = J && J.get(g.id); const t = e ? (e.status === 'ineligible' ? { label: '제외', cls: 'tier-no' } : E.tierOf(e)) : null;
@@ -943,7 +971,7 @@ function renderCatalog() {
      <div class="side">${t ? `<span class="tier ${t.cls}">${t.label}</span>` : '<span class="tier tier-c" title="기업 정보를 입력하면 자동 판정">판정 전</span>'}<span class="note">상세 보기 →</span></div>
      <div class="why">${conds}<span style="margin-left:auto"><button class="star ${favs[g.id] ? 'on' : ''}" data-fav="${g.id}" title="관심 사업">★</button></span></div></div>`; };
   $('#out').innerHTML = `<div class="panel catbar">
-    <div class="cat-top"><div class="cat-search"><input type="text" id="catQ" placeholder="사업명·기관·지원내용·대상 검색 (예: 청년, 수출바우처, 스마트공장)" value="${esc(CATF.q)}" autocomplete="off"></div>
+    <div class="cat-top"><div class="cat-search"><input type="text" id="catQ" aria-label="사업 검색" placeholder="사업명·기관·지원내용·대상 검색 (예: 청년, 수출바우처, 스마트공장)" value="${esc(CATF.q)}" autocomplete="off"></div>
       <select id="catSort" aria-label="정렬"><option value="name" ${CATF.sort === 'name' ? 'selected' : ''}>가나다순</option><option value="month" ${CATF.sort === 'month' ? 'selected' : ''}>신청 시기순</option><option value="cat" ${CATF.sort === 'cat' ? 'selected' : ''}>분야순</option><option value="win" ${CATF.sort === 'win' ? 'selected' : ''}>접수 임박순</option></select></div>
     <div class="chips">${cats.map(c => `<span class="chip ${CATF.cat === c ? 'on' : ''}" data-ccat="${c}">${c} ${ccount(c)}</span>`).join('')}</div>
     <div class="cat-sel">
@@ -958,7 +986,7 @@ function renderCatalog() {
       ${ready() ? `<label>우리 기업 판정<select id="catJudge"><option value="">전체</option><option value="eligible" ${CATF.judge === 'eligible' ? 'selected' : ''}>신청 가능</option><option value="check" ${CATF.judge === 'check' ? 'selected' : ''}>조건 확인</option><option value="ineligible" ${CATF.judge === 'ineligible' ? 'selected' : ''}>제외</option></select></label>` : ''}
       <button class="btn sm" id="catReset">필터 초기화</button></div>
     <div class="note">${ready() ? '입력한 기업 정보 기준 판정이 함께 표시됩니다.' : '기업 정보를 입력하지 않아도 모든 사업을 조회할 수 있습니다. 왼쪽에 기업 정보를 넣으면 사업마다 자격 판정이 함께 표시됩니다.'}</div></div>
-    <div class="cat-count"><b>${L.length}</b>개 사업${CATF.q ? ` · “${esc(CATF.q)}” 검색` : ''}</div>
+    ${stale}<div class="cat-count"><b>${L.length}</b>개 사업${CATF.q ? ` · “${esc(CATF.q)}” 검색` : ''}</div>
     ${L.length ? `<div class="list">${pg.items.map(row).join('')}</div>${pg.pager}` : '<div class="panel empty">조건에 맞는 사업이 없습니다. 필터를 줄이거나 검색어를 바꿔 보세요.</div>'}${old26Hint()}`;
 }
 const saveCatF = () => LS.set('catFilter', { cat: CATF.cat, region: CATF.region, org: CATF.org, stage: CATF.stage, judge: CATF.judge, sort: CATF.sort, policy: CATF.policy, ptype: CATF.ptype, month: CATF.month, only: CATF.only, win: CATF.win });
@@ -1126,8 +1154,10 @@ function openDetail(id) {
    </div>
    <div class="dfoot"><button class="btn pri" data-fav="${g.id}">${favs[g.id] ? '★ 관심 해제' : '☆ 관심 사업 추가'}</button><button class="btn" data-cmpadd="${g.id}">비교에 담기</button><button class="btn" data-close>닫기</button></div>`;
   $('#dim').classList.add('on'); $('#drawer').classList.add('on');
+  const dw = $('#drawer'); dw.setAttribute('role', 'dialog'); dw.setAttribute('aria-modal', 'true'); lastFocus = document.activeElement && document.activeElement !== document.body ? document.activeElement : null; const cb = dw.querySelector('[data-close]'); if (cb) { if (!cb.getAttribute('aria-label')) cb.setAttribute('aria-label', '상세 닫기'); cb.focus({ preventScroll: true }); } // v24: 키보드 사용자를 위해 초점을 상세 창으로
 }
-const closeDetail = () => { $('#dim').classList.remove('on'); $('#drawer').classList.remove('on'); $('#modal').classList.remove('on'); };
+let lastFocus = null;
+const closeDetail = () => { const was = $('#drawer').classList.contains('on'); $('#dim').classList.remove('on'); $('#drawer').classList.remove('on'); $('#modal').classList.remove('on'); if (was && lastFocus && document.contains(lastFocus)) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } lastFocus = null; };
 
 // ---------------- 실시간 공고 ----------------
 function renderLive() {
@@ -1211,6 +1241,9 @@ function months(g) {
 const firstMonth = g => { const m = months(g)[0]; return m === 0 ? 99 : m === 12.5 ? 0 : m; };
 // ---------------- v23: 접수 상태 (오늘 기준으로 지금 신청할 수 있는가) ----------------
 const NOW = () => new Date(window.__TODAY__ || Date.now());
+const DATA_YEAR = 2027;
+const dataAge = () => Math.floor((NOW() - new Date(D.builtAt + 'T00:00:00')) / 864e5); // 공고 데이터 기준일에서 며칠 지났나
+const staleNote = () => { const n = dataAge(); return n > 30 ? `<div class="stale">⏳ 공고 데이터가 <b>${n}일 전(${esc(D.builtAt)})</b> 기준입니다. 그 뒤에 게시·변경된 공고는 반영되지 않았을 수 있으니, 접수 상태는 공고 원문으로 확인하세요.</div>` : ''; };
 const dayDiff = t => Math.ceil((new Date(t) - NOW()) / 864e5);
 const mdK = t => { const d = new Date(t); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
 function periodDates(g) { // 접수기간 문구의 'YYYY년 M월 D일 ~ [YYYY년] M월 D일 [H시]' → 시작·끝
@@ -1230,12 +1263,13 @@ function winCalc(g) {
   if (g.recruit === false || (g.rule && g.rule.noRecruit)) return { k: 'none', label: '신규 모집 없음', rank: 8 };
   const pd = periodDates(g); const dl = g.deadline || (pd && pd.end) || null; const op = g.opens || (pd && pd.start) || null;
   if (dl && new Date(dl) < NOW()) return { k: 'closed', label: '접수 마감', rank: 9, dl };
+  if (NOW().getFullYear() > DATA_YEAR && !dl) return { k: 'past', label: `${DATA_YEAR}년 공고 — 새해 공고 확인`, rank: 6 }; // v24: 해가 바뀌면 지난해 자금을 「접수 중」으로 두지 않음
   if (op && new Date(op + 'T00:00') > NOW()) { const d = dayDiff(op + 'T00:00'); return { k: 'soon', label: `${mdK(op)} 접수 시작`, d, rank: 2, op, dl }; }
   if (dl) { const d = dayDiff(dl); return { k: 'open', label: d <= 0 ? '오늘 마감' : `접수 중 · D-${d}`, d, rank: 0, dl, op }; }
   if (op) return { k: 'open', label: '접수 중', d: 999, rank: 1, op };
   if (g.standing) return { k: 'always', label: '상시 접수', rank: 3 };
   const m = months(g);
-  if (m[0] === 12.5) return { k: 'due', label: '공고 시기 도래', rank: 4 };
+  if (m[0] === 12.5) return NOW() >= new Date(DATA_YEAR, 2, 1) ? { k: 'past', label: '예정 시기 지남', rank: 6 } : { k: 'due', label: '공고 시기 도래', rank: 4 }; // v24: 3월부터는 「이번 달·다음 달 예정」에서 뺌
   if (m[0] === 0) return /연중|상시|수시/.test(String(g.applicationPeriod || '')) ? { k: 'always', label: '상시·수시 접수', rank: 3 } : { k: 'tbd', label: '시기 미정', rank: 7 };
   const now = NOW(); const cur = now.getFullYear() > 2027 ? 13 : now.getFullYear() < 2027 ? 0 : now.getMonth() + 1; const f = Math.min(...m), l = Math.max(...m);
   if (cur < f) return { k: 'month', label: `${f}월 예정`, rank: 5, f, near: f - cur <= 1 };
@@ -1245,6 +1279,17 @@ function winCalc(g) {
 const winBucket = g => { const w = winOf(g); return w.k === 'open' ? 'now' : w.k === 'soon' && w.d <= 30 ? 'soon' : w.k === 'thismonth' || w.k === 'due' || (w.k === 'month' && w.near) ? 'sched' : w.k === 'closed' ? 'closed' : w.k === 'always' ? 'always' : 'later'; };
 const WIN_L = { now: '지금 접수 중', soon: '곧 접수 시작 (30일 안, 날짜 확정)', sched: '이번 달·다음 달 공고 예정 (통합공고 기준)', always: '상시·수시', closed: '접수 마감', later: '그 밖(3월 이후·미정)' };
 const WIN_S = { now: '지금 접수 중', soon: '곧 접수 시작', sched: '이번 달·다음 달 예정', always: '상시·수시', closed: '접수 마감', later: '이후·미정' };
+function agendaOf(list) { // v24: 앞으로 30일 안의 접수 시작·마감 (날짜가 공고에 적힌 사업만)
+  const ev = []; for (const x of list) { const w = winOf(x.g);
+    if (w.k === 'soon' && w.d <= 30) ev.push({ t: w.op, kind: '접수 시작', x });
+    if (w.dl && (w.k === 'open' || w.k === 'soon')) { const d = dayDiff(w.dl); if (d <= 30) ev.push({ t: w.dl.slice(0, 10), kind: '마감', x, hot: d <= 7, time: /T(?!23:59)/.test(w.dl) ? w.dl.slice(11, 16) : '' }); } }
+  return ev.sort((a, b) => a.t < b.t ? -1 : a.t > b.t ? 1 : (a.kind === '마감' ? -1 : 1) || a.x.g.name.localeCompare(b.x.g.name, 'ko'));
+}
+function agendaHTML(list) {
+  const ev = agendaOf(list); if (!ev.length) return '';
+  const row = e => `<button type="button" class="ag${e.hot ? ' hot' : ''}" data-id="${e.x.g.id}"><b>${mdK(e.t)}</b><span class="k ${e.kind === '마감' ? 'dl' : 'op'}">${e.kind}${e.time ? ' ' + e.time : ''}</span><span class="n">${esc(e.x.g.name)}</span></button>`;
+  return `<details class="agenda"${(state.agOpen == null ? ev.length <= 6 : state.agOpen) ? ' open' : ''}><summary>📆 앞으로 30일 접수 일정 <b>${ev.length}</b>건 — 가장 가까운 일정: ${mdK(ev[0].t)} ${ev[0].kind} · ${esc(ev[0].x.g.name)}</summary><div class="aglist">${ev.slice(0, 40).map(row).join('')}</div>${ev.length > 40 ? `<div class="note">외 ${ev.length - 40}건 — 「접수 임박순」 정렬로 모두 볼 수 있습니다</div>` : ''}</details>`;
+}
 const winTag = g => { const w = winOf(g);
   return w.k === 'open' ? ` <span class="tg win open${w.dl ? ' dd' : ''}${w.dl && w.d <= 7 ? ' hot' : ''}" title="${w.dl ? '접수 마감 ' + w.dl.replace('T', ' ') : '예산 소진 시까지 접수 — 조기 마감될 수 있음'}">${w.dl ? (w.d <= 0 ? '오늘 마감' : 'D-' + w.d) : '접수 중'}</span>`
     : w.k === 'soon' ? ` <span class="tg win soon" title="접수 시작 ${w.op}">${mdK(w.op)} 시작</span>`
@@ -1252,7 +1297,7 @@ const winTag = g => { const w = winOf(g);
 const winDetail = g => { const w = winOf(g); const dlT = w.dl ? w.dl.replace('T', ' ').replace(' 23:59', '') : '';
   return { open: w.dl ? ` — 마감 ${dlT}` : ' — 예산 소진 시까지 접수(조기 마감될 수 있음)', soon: ` — ${w.op}부터${w.dl ? ', 마감 ' + dlT : ''}`, closed: ` — ${dlT}에 마감되었습니다. 다음 차수나 다음 해 공고를 확인하세요.`,
     always: ' — 연중 접수합니다. 신청 전에 취급기관에 확인하세요.', due: ' — 공고 예정 시기(2026년 12월 이전)가 지났습니다. 개별 공고가 나왔는지 확인하세요.', thismonth: ' — 통합공고 기준 예정 시기입니다. 개별 공고로 접수기간을 확인하세요.',
-    month: ' — 통합공고 기준 예정 시기입니다.', past: ' — 통합공고의 예정 시기가 지났습니다. 개별 공고를 확인하세요.', tbd: ' — 공고 시기가 정해지지 않았습니다.', none: ' — 2027년 신규 모집공고가 없습니다.' }[w.k] || ''; };
+    month: ' — 통합공고 기준 예정 시기입니다.', past: ' — 예정 시기가 지났습니다. 개별 공고가 나왔는지, 이미 마감됐는지 확인하세요.', tbd: ' — 공고 시기가 정해지지 않았습니다.', none: ' — 2027년 신규 모집공고가 없습니다.' }[w.k] || ''; };
 function renderFav() {
   const F = state.results.filter(x => favs[x.g.id]);
   if (!F.length) { $('#out').innerHTML = '<div class="panel empty">관심 사업이 없습니다. 카드의 ★를 눌러 신청 준비 목록을 만드세요.<br><span class="note">관심 사업은 월별 신청 로드맵과 보고서에 반영됩니다.</span></div>'; return; }
@@ -1277,15 +1322,16 @@ function openCmp() {
 function buildReport() {
   const p = state.profile; const mine = state.results.filter(x => (!x.g.regional || isMyRegion(x.g)) && x.e.status !== 'ineligible');
   const el = sorted(mine.filter(x => x.e.status === 'eligible')), ck = sorted(mine.filter(x => x.e.status === 'check'));
-  const row = (x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.g.name)}</b><br><span style="color:#555">${esc(x.g.organization || '')}</span></td><td>${esc(x.g.category)}</td><td>${x.e.status === 'check' ? '조건 확인' : E.tierOf(x.e).label} (${x.e.score})</td><td>${esc(x.g.loanLimit && x.g.loanLimit !== '-' ? x.g.loanLimit : x.g.support || '')}</td><td>${esc(x.g.applicationPeriod || '')}</td><td>${esc(x.e.check.join(' / '))}</td></tr>`;
-  const F = state.results.filter(x => favs[x.g.id]);
+  const row = (x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.g.name)}</b><br><span style="color:#555">${esc(x.g.organization || '')}</span></td><td>${esc(x.g.category)}</td><td>${x.e.status === 'check' ? '조건 확인' : E.tierOf(x.e).label} (${x.e.score})</td><td>${esc(x.g.loanLimit && x.g.loanLimit !== '-' ? x.g.loanLimit : x.g.support || '')}</td><td>${esc(x.g.applicationPeriod || '')}<br><b>${esc(winOf(x.g).label)}</b></td><td>${esc(x.e.check.join(' / '))}</td></tr>`;
+  const F = state.results.filter(x => favs[x.g.id]); const AG = agendaOf(el.concat(ck));
   $('#report').innerHTML = `<h1>정부지원사업 맞춤 매칭 보고서</h1><div>${esc(form.companyName || '(기업명 미입력)')} · 작성일 ${new Date().toLocaleDateString('ko-KR')} · 데이터 기준: 2027년 공고(창업지원 통합공고 제2026-693호, 정책자금·수출·기술개발·제조혁신·소상공인 공고) + 기업마당 ${esc(D.live.snapshotDate)}</div>
    <h2>1. 기업 개요 및 자동 판정</h2><table><tr><th>사업 단계</th><td>${p.status === 'pre' ? '예비창업자' : '기업 운영 중'}</td><th>업종</th><td>${esc(form.industry)} ${esc(form.detailedIndustry || '')}</td></tr>
    <tr><th>기업 규모</th><td>${esc(p.size)} (${esc(p.sizeNote || '')})</td><th>업력</th><td>${p.status === 'pre' ? '-' : E.fmtYears(p.companyAge)}</td></tr>
    <tr><th>대표자</th><td>${p.ceoAge !== null ? '만 ' + p.ceoAge + '세' : '-'} · ${esc(form.gender)}</td><th>소재지</th><td>${esc(form.region || '')} ${esc(form.sigungu || '')}</td></tr>
    <tr><th>상시근로자 / 매출</th><td>${esc(form.employees || 0)}명 / ${E.fmtWon(form.revenue)}</td><th>수출 / R&D</th><td>${E.fmtWon(form.exportAmount)} / ${E.fmtWon(form.rdInvestment)}</td></tr></table>
-   <h2>2. 신청 가능 사업 (${el.length}건)</h2><table><tr><th>#</th><th>사업명</th><th>구분</th><th>판정</th><th>지원내용·한도</th><th>공고 시기</th><th>비고</th></tr>${el.map(row).join('')}</table>
-   <h2>3. 조건 확인 후 신청 가능 (${ck.length}건)</h2><table><tr><th>#</th><th>사업명</th><th>구분</th><th>판정</th><th>지원내용·한도</th><th>공고 시기</th><th>확인 필요 사항</th></tr>${ck.map(row).join('')}</table>
+   ${AG.length ? `<h2>앞으로 30일 접수 일정 (${AG.length}건, 작성일 기준)</h2><table><tr><th>날짜</th><th>구분</th><th>사업명</th><th>판정</th></tr>${AG.slice(0, 30).map(e => `<tr><td>${esc(e.t)}${e.time ? ' ' + e.time : ''}</td><td>${e.kind}</td><td>${esc(e.x.g.name)}</td><td>${e.x.e.status === 'check' ? '조건 확인' : '신청 가능'}</td></tr>`).join('')}</table><p style="font-size:9pt;color:#555">접수 상태와 일정은 작성일 기준이며 공고 데이터 기준일은 ${esc(D.builtAt)}입니다. 수정 공고가 나올 수 있으니 신청 전 공고 원문을 확인하세요.</p>` : ''}
+   <h2>2. 신청 가능 사업 (${el.length}건)</h2><table><tr><th>#</th><th>사업명</th><th>구분</th><th>판정</th><th>지원내용·한도</th><th>공고 시기 · 접수 상태</th><th>비고</th></tr>${el.map(row).join('')}</table>
+   <h2>3. 조건 확인 후 신청 가능 (${ck.length}건)</h2><table><tr><th>#</th><th>사업명</th><th>구분</th><th>판정</th><th>지원내용·한도</th><th>공고 시기 · 접수 상태</th><th>확인 필요 사항</th></tr>${ck.map(row).join('')}</table>
    ${F.length ? `<h2>4. 관심 사업 신청 로드맵</h2><table><tr><th>사업명</th><th>공고 예정·시기</th><th>판정</th></tr>${F.map(x => `<tr><td>${esc(x.g.name)}</td><td>${esc(x.g.applicationPeriod || '')}</td><td>${x.e.status === 'ineligible' ? '제외: ' + esc(x.e.fail.join(' / ')) : E.tierOf(x.e).label}</td></tr>`).join('')}</table>` : ''}
    ${strategyReportHTML()}
    <p style="font-size:9pt;color:#555;margin-top:6mm">※ 본 보고서는 공고문 지원대상 기준의 1차 자동 판정입니다. 세부 요건(체납·휴폐업·중복수혜 등)과 2027년 변경 사항은 반드시 개별 공고문으로 확인하세요.</p>`;
@@ -1293,7 +1339,7 @@ function buildReport() {
 function exportCSV() {
   const rows = [['판정', '적합도', '사업명', '구분', '세부', '주관기관', '지원내용', '한도/예산', '공고시기', '접수상태', '확인사항', '제외사유']];
   state.results.filter(x => !x.g.regional || isMyRegion(x.g)).forEach(x => rows.push([x.e.status === 'eligible' ? '신청가능' : x.e.status === 'check' ? '조건확인' : '제외', x.e.score, x.g.name, x.g.category, x.g.subcategory || '', x.g.organization || '', x.g.support || '', x.g.loanLimit || x.g.budget || '', x.g.applicationPeriod || '', winOf(x.g).label, x.e.check.join(' / '), x.e.fail.join(' / ')]));
-  const csv = '﻿' + rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""').replace(/\n/g, ' ') + '"').join(',')).join('\r\n');
+  const csv = '﻿' + rows.map(r => r.map(c => '"' + csvSafe(c).replace(/"/g, '""').replace(/\n/g, ' ') + '"').join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `${(form.companyName || '기업').replace(/[^\w가-힣]/g, '')}_정부지원매칭_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
@@ -1315,14 +1361,23 @@ document.addEventListener('click', e => {
   const stt = T.closest('[data-stat]'); if (stt) { const k = stt.dataset.stat; if (k === 'live') state.tab = 'live'; else if (k === 'excl') { state.openExcl = true; if (state.tab === 'live' || state.tab === 'fav') state.tab = 'all'; } else { state.show = { eligible: k === 'eligible', check: k === 'check' }; syncToggles(); if (state.tab === 'fav') state.tab = 'all'; } renderResults(); if (k === 'excl') setTimeout(() => { const d = $('details.excl'); d && d.scrollIntoView({ behavior: 'smooth' }); }, 50); return; }
   if (T.id === 'fetchLive') return fetchLive();
   if (T.id === 'loadEx') return loadProfile('__ex');
-  const cd = T.closest('.card[data-id], .exrow[data-id], .mon div[data-id]'); if (cd && !T.closest('a,input,label,button')) return openDetail(cd.dataset.id);
+  const cd = T.closest('.card[data-id], .exrow[data-id], .mon div[data-id], .ag[data-id]'); if (cd && (cd.classList.contains('ag') || !T.closest('a,input,label,button'))) return openDetail(cd.dataset.id);
   if (T.id === 'prevStep') { state.step = Math.max(1, state.step - 1); renderForm(); return; }
   if (T.id === 'nextStep') { if (state.step < 3) { state.step++; renderForm(); } else $('#results').scrollIntoView({ behavior: 'smooth' }); return; }
   if (T.id === 'btnSave') return saveProfile(); if (T.id === 'btnCsv') return exportCSV();
   if (T.id === 'btnPrint') { buildReport(); setTimeout(() => window.print(), 50); return; }
   const tg = T.closest('[data-tg]'); if (tg) { const k = tg.dataset.tg; state.show[k] = !state.show[k]; syncToggles(); renderResults(); return; }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('agenda')) state.agOpen = e.target.open; }, true); // 펼침 상태 기억
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail();
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-id][role="button"]')) { e.preventDefault(); e.target.click(); } }); // v24: 카드에 초점을 두고 Enter·Space로 상세 열기
+// v24: 화면이 다시 그려질 때마다 카드·행을 키보드로 갈 수 있게 하고, 입력 칸에 이름을 붙임
+function a11yPass() {
+  document.querySelectorAll('#out [data-id]:not([tabindex]):not(button):not(a):not(input)').forEach(el => { if (el.matches('.card, .cat-card, .mrow, .exrow, .crow, .srow, .mon div')) { el.tabIndex = 0; el.setAttribute('role', 'button'); } });
+  document.querySelectorAll('.fld, .catf label, .tools').forEach(box => { const lab = box.tagName === 'LABEL' ? box : box.querySelector('label'); box.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select').forEach(c => { if (!c.getAttribute('aria-label') && !(c.labels && c.labels.length)) { const t = lab ? (lab.childNodes[0] && lab.childNodes[0].nodeType === 3 ? lab.childNodes[0].textContent : lab.textContent).trim() : (c.placeholder || ''); if (t) c.setAttribute('aria-label', t.replace(/^🔍\s*/, '')); } }); });
+  const ps = $('#profSel'); if (ps && !ps.getAttribute('aria-label')) ps.setAttribute('aria-label', '저장한 기업 프로필 불러오기'); const so = $('#sort'); if (so && !so.getAttribute('aria-label')) so.setAttribute('aria-label', '정렬 방식');
+}
+let a11yT; new MutationObserver(() => { clearTimeout(a11yT); a11yT = setTimeout(a11yPass, 60); }).observe(document.body, { childList: true, subtree: true }); setTimeout(a11yPass, 0);
 function syncToggles() { $$('[data-tg]').forEach(b => b.classList.toggle('on', !!state.show[b.dataset.tg])); }
 $('#q').addEventListener('input', e => { state.q = e.target.value; renderResults(); });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; renderResults(); });
@@ -1469,10 +1524,11 @@ const BATCH_COLS = ['기업명', '사업단계(운영/예비)', '사업자형태
 const YES = v => /^(y|yes|예|o|1|true|있음|해당)$/i.test(String(v || '').trim());
 function parseCSV(text) { const rows = []; let row = [], cur = '', q = false; for (let i = 0; i < text.length; i++) { const c = text[i]; if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; } else if (c === '"') q = true; else if (c === ',') { row.push(cur); cur = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; } else cur += c; } if (cur || row.length) { row.push(cur); rows.push(row); } return rows.filter(r => r.some(x => String(x).trim())); }
 function rowToForm(h, r) {
+  const N = v => { const k = koNum(v); return k != null ? String(k) : String(v || '').replace(/[^\d]/g, ''); }; // v24: '5억' 인식, 음수·글자 제거
   const g = name => { const i = h.findIndex(x => x.replace(/\s/g, '').startsWith(name)); return i >= 0 ? String(r[i] || '').trim() : ''; };
   return Object.assign({}, BLANK, { companyName: g('기업명'), status: /예비/.test(g('사업단계')) ? 'pre' : 'op', bizForm: /개인/.test(g('사업자형태')) ? '개인' : '법인', industry: g('업종'), detailedIndustry: g('세부업종'),
     region: g('시도').replace(/(특별시|광역시|특별자치시|특별자치도|도)$/, '').replace('경상북', '경북').replace('경상남', '경남').replace('전라북', '전북').replace('전라남', '전남').replace('충청북', '충북').replace('충청남', '충남'), sigungu: g('시군구'),
-    estDate: g('설립일'), ceoBirth: g('대표자생년월일'), gender: /여/.test(g('대표자성별')) ? '여성' : '남성', employees: g('상시근로자'), revenue: g('연매출'), exportAmount: g('수출'), rdInvestment: g('R&D'), existingLoan: g('기존대출'), creditScore: g('신용'),
+    estDate: g('설립일'), ceoBirth: g('대표자생년월일'), gender: /여/.test(g('대표자성별')) ? '여성' : '남성', employees: N(g('상시근로자')), revenue: N(g('연매출')), exportAmount: N(g('수출')), rdInvestment: N(g('R&D')), existingLoan: N(g('기존대출')), creditScore: g('신용'),
     patent: YES(g('특허')), innovation: YES(g('벤처')), smartFactory: YES(g('스마트공장')), collab: YES(g('협업')), investment: YES(g('투자')), newind: YES(g('신산업')), closure: YES(g('폐업')), crisis: YES(g('경영위기')), disabled: YES(g('장애인')), domains: [] });
 }
 let batchRows = [];
@@ -1497,7 +1553,7 @@ function batchTemplate() {
 }
 function batchExport() {
   const rows = [['기업명', '시도', '업종', '규모', '업력', '신청가능', '조건확인', '정책자금(가능)', '추천1', '추천2', '추천3', '1순위 성장레버']].concat(batchRows.map(r => [r.f.companyName, r.f.region, r.f.industry, r.p.size, r.p.status === 'pre' ? '예비' : E.fmtYears(r.p.companyAge), r.nE, r.nC, r.funds, r.top[0] || '', r.top[1] || '', r.top[2] || '', r.lever]));
-  const csv = '﻿' + rows.map(r => r.map(c => `"${String(c == null ? '' : c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const csv = '﻿' + rows.map(r => r.map(c => `"${csvSafe(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `일괄매칭결과_${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 300);
 }
 document.addEventListener('change', async e => {
